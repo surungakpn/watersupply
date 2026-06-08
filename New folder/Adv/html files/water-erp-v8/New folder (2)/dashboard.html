@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>💧 ERP FINAL</h2>
+<a href="dashboard.html">Dashboard</a>
+<a href="customers.html">Customers</a>
+<a href="billing.html">Billing</a>
+</div>
+
+<div class="main">
+
+<h1>📊 Dashboard</h1>
+
+<div class="cards">
+
+<div class="card">
+<h2 id="total">0</h2>
+<p>Total Customers</p>
+</div>
+
+<div class="card">
+<h2 id="paid">0</h2>
+<p>Paid</p>
+</div>
+
+<div class="card">
+<h2 id="unpaid">0</h2>
+<p>Unpaid</p>
+</div>
+
+<div class="card">
+<h2 id="revenue">0</h2>
+<p>Revenue</p>
+</div>
+
+</div>
+
+<canvas id="chart" height="120"></canvas>
+
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Organization Dashboard — Paid vs Unpaid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#071431;
+      --panel:#071a2b;
+      --muted:rgba(255,255,255,0.66);
+      --accent:#3b82f6;
+      --accent-2:#60a5fa;
+      --glass: rgba(255,255,255,0.03);
+      --danger:#ff6868;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;color:#eaf3ff;background:linear-gradient(180deg,var(--bg),#021025);}
+    .appRoot{display:flex;height:100vh;gap:18px;padding:22px}
+    .sidebar{width:240px;background:linear-gradient(180deg,var(--panel),rgba(255,255,255,0.02));border-radius:14px;padding:18px;display:flex;flex-direction:column}
+    .brandS{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+    .logoS{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-weight:800;color:#022}
+    .titleS{font-weight:700}
+    .subS{font-size:13px;color:var(--muted)}
+    .navS{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+    .navItem, .navItemGhost{background:transparent;border:none;color:var(--muted);text-align:left;padding:8px 10px;border-radius:8px;cursor:pointer}
+    .navItem.active{background:linear-gradient(90deg,rgba(59,130,246,0.12),rgba(96,165,250,0.08));color:#fff}
+    .navItemGhost{border:1px solid rgba(255,255,255,0.04)}
+    .navDivider{height:1px;background:rgba(255,255,255,0.03);margin:10px 0;border-radius:2px}
+    .smallMuted{font-size:13px;color:var(--muted)}
+    .mainContent{flex:1;display:flex;flex-direction:column;gap:12px}
+    .topbar{height:64px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between}
+    .searchRow{display:flex;gap:10px;align-items:center;width:100%}
+    .searchRow input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+    .searchRow select{padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .topActions{display:flex;gap:8px}
+    .btnPrimary{background:linear-gradient(90deg,var(--accent),var(--accent-2));border:none;color:#022;padding:10px 12px;border-radius:10px;cursor:pointer}
+    .statsGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .cardStat, .cardChart{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:16px;border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.45)}
+    .cardTitle{font-size:13px;color:var(--muted)}
+    .cardValue{font-size:20px;font-weight:700;margin-top:6px}
+    .cardValue.highlight{color:#34d399}
+    .cardValue.danger{color:var(--danger)}
+    .cardSub{font-size:13px;color:var(--muted);margin-top:6px}
+    .chartCanvas{width:100%;height:140px;border-radius:8px;background:linear-gradient(90deg, rgba(59,130,246,0.04), rgba(96,165,250,0.02));display:block}
+    .tableSection{margin-top:6px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));padding:12px;border-radius:12px}
+    .tableTitle{margin:0;font-size:16px}
+    .tableWrap{overflow:auto;margin-top:10px;border-radius:8px}
+    .dataTable{width:100%;border-collapse:collapse;min-width:900px}
+    .dataTable thead th{position:sticky;top:0;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.01));padding:10px;text-align:left;font-size:13px;color:var(--muted);cursor:pointer}
+    .dataTable tbody td{padding:12px;border-top:1px solid rgba(255,255,255,0.02);font-size:14px}
+    .badge{padding:6px 8px;border-radius:999px;font-weight:700;font-size:13px}
+    .badge.paid{background:linear-gradient(90deg,#3b82f6,#60a5fa);color:#022}
+    .badge.unpaid{background:linear-gradient(90deg,rgba(255,104,104,0.18),rgba(255,104,104,0.12));color:var(--danger)}
+    .link{color:#cfe8ff;text-decoration:none}
+    .pager{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+    .pagerControls{display:flex;gap:6px;align-items:center}
+    .pagerControls button{padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--muted);cursor:pointer}
+    .pagerControls input{width:46px;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;text-align:center}
+    @media (max-width:1100px){ .statsGrid{grid-template-columns:repeat(2,1fr)} .sidebar{display:none} .appRoot{padding:12px} }
+    @media (max-width:640px){ .statsGrid{grid-template-columns:1fr} .dataTable{min-width:700px} .searchRow{flex-direction:column;align-items:stretch} }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- React + ReactDOM from unpkg -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+  <script>
+    const { useState, useMemo, useEffect, useRef } = React;
+
+    /* ---------- Mock data generator ---------- */
+    const PROGRAMS = ["HR", "Engineering", "Sales", "Marketing", "Finance", "Support", "Operations"];
+    function randInt(min, max){ return Math.floor(Math.random()*(max-min+1))+min; }
+    function rndName(){ const a=["Aarav","Bibek","Chitra","Dipak","Esha","Firoz","Gita","Hari","Isha","Jewel","Kiran","Laxmi","Maya","Nisha","Om","Pooja","Ramesh","Sita","Usha","Vikram"]; return a[randInt(0,a.length-1)]; }
+    function generateEmployees(total=5000){
+      const arr = [];
+      for(let i=1;i<=total;i++){
+        const paid = Math.random() < 0.72;
+        arr.push({
+          id: i,
+          empId: "EMP" + String(i).padStart(5,"0"),
+          name: rndName() + " " + rndName(),
+          program: PROGRAMS[randInt(0, PROGRAMS.length-1)],
+          salary: randInt(30000,200000),
+          paid,
+          lastPaid: paid ? `2026-${String(randInt(1,12)).padStart(2,"0")}-${String(randInt(1,28)).padStart(2,"0")}` : null,
+          phone: `+977-${String(randInt(9800000000,9899999999)).slice(0,10)}`,
+          email: `user${i}@example.com`
+        });
+      }
+      return arr;
+    }
+
+    function exportCSV(rows, filename="employees.csv"){
+      if(!rows.length) return;
+      const keys = Object.keys(rows[0]);
+      const csv = [keys.join(",")].concat(rows.map(r => keys.map(k => {
+        const v = r[k] == null ? "" : String(r[k]).replace(/"/g,'""');
+        return '"' + v + '"';
+      }).join(","))).join("\n");
+      const blob = new Blob([csv], {type:"text/csv;charset=utf-8;"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function BarChart({paid, unpaid}) {
+      const ref = useRef();
+      useEffect(()=>{
+        const c = ref.current;
+        if(!c) return;
+        const ctx = c.getContext("2d");
+        const DPR = window.devicePixelRatio || 1;
+        const w = c.clientWidth, h = c.clientHeight;
+        c.width = w * DPR; c.height = h * DPR; ctx.scale(DPR, DPR);
+        ctx.clearRect(0,0,w,h);
+        const total = paid + unpaid || 1;
+        const barW = Math.min(80, (w - 64) / 3);
+        const paidH = Math.max(6, (h - 80) * (paid/total));
+        const unpaidH = Math.max(6, (h - 80) * (unpaid/total));
+        const centerX = w/2;
+        ctx.fillStyle = "rgba(255,255,255,0.04)"; ctx.fillRect(0,0,w,3);
+        // paid bar
+        ctx.fillStyle = "#3b82f6";
+        ctx.fillRect(centerX - barW - 12, h - paidH - 40, barW, paidH);
+        // unpaid bar
+        ctx.fillStyle = "#60a5fa";
+        ctx.fillRect(centerX + 12, h - unpaidH - 40, barW, unpaidH);
+        // labels
+        ctx.fillStyle = "rgba(255,255,255,0.9)"; ctx.font = "600 14px Inter, system-ui";
+        ctx.textAlign = "center";
+        ctx.fillText("Paid", centerX - barW/2 - 12, h - 10);
+        ctx.fillText("Unpaid", centerX + barW/2 + 12, h - 10);
+        ctx.font = "700 18px Inter, system-ui";
+        ctx.fillText(paid.toLocaleString(), centerX - barW/2 - 12, h - paidH - 52);
+        ctx.fillText(unpaid.toLocaleString(), centerX + barW/2 + 12, h - unpaidH - 52);
+      }, [paid, unpaid]);
+      return React.createElement('canvas', { ref, className: 'chartCanvas', 'aria-hidden': 'true' });
+    }
+
+    function paginate(arr, page=1, per=25){
+      const start = (page-1)*per; return arr.slice(start, start+per);
+    }
+
+    function App(){
+      const [employees] = useState(()=> generateEmployees(5000));
+      const [query, setQuery] = useState("");
+      const [filter, setFilter] = useState("all");
+      const [sortBy, setSortBy] = useState({key:"id", dir:"asc"});
+      const [page, setPage] = useState(1);
+      const perPage = 20;
+
+      const filtered = useMemo(()=>{
+        let arr = employees;
+        if(filter === "paid") arr = arr.filter(e=>e.paid);
+        else if(filter === "unpaid") arr = arr.filter(e=>!e.paid);
+        if(query) {
+          const q = query.toLowerCase();
+          arr = arr.filter(e => e.name.toLowerCase().includes(q) || e.empId.toLowerCase().includes(q) || e.email.toLowerCase().includes(q));
+        }
+        arr = arr.slice();
+        arr.sort((a,b)=>{
+          const k = sortBy.key;
+          const av = a[k], bv = b[k];
+          if(av == null) return 1;
+          if(bv == null) return -1;
+          if(typeof av === "number" && typeof bv === "number") return sortBy.dir === "asc" ? av-bv : bv-av;
+          const res = String(av).localeCompare(String(bv));
+          return sortBy.dir === "asc" ? res : -res;
+        });
+        return arr;
+      }, [employees, filter, query, sortBy]);
+
+      const total = filtered.length;
+      const totalPaid = employees.filter(e=>e.paid).length;
+      const totalUnpaid = employees.length - totalPaid;
+      const pages = Math.max(1, Math.ceil(total / perPage));
+      useEffect(()=> { if(page > pages) setPage(1); }, [pages]);
+
+      const pageItems = useMemo(()=> paginate(filtered, page, perPage), [filtered, page]);
+
+      function toggleSort(key){
+        setSortBy(s => s.key === key ? {...s, dir: s.dir === "asc" ? "desc":"asc"} : {key, dir:"asc"});
+      }
+
+      return React.createElement('div', { className: 'appRoot' },
+        React.createElement('aside', { className: 'sidebar' },
+          React.createElement('div', { className: 'brandS' },
+            React.createElement('div', { className: 'logoS' }, 'ORG'),
+            React.createElement('div', null,
+              React.createElement('div', { className: 'titleS' }, 'Org Dashboard'),
+              React.createElement('div', { className: 'subS' }, '5000 Employees')
+            )
+          ),
+          React.createElement('nav', { className: 'navS', 'aria-label': 'Main' },
+            React.createElement('button', { className: `navItem ${filter==="all" ? "active":""}`, onClick:()=>{setFilter("all"); setPage(1);} }, 'All'),
+            React.createElement('button', { className: `navItem ${filter==="paid" ? "active":""}`, onClick:()=>{setFilter("paid"); setPage(1);} }, 'Paid'),
+            React.createElement('button', { className: `navItem ${filter==="unpaid" ? "active":""}`, onClick:()=>{setFilter("unpaid"); setPage(1);} }, 'Unpaid'),
+            React.createElement('div', { className: 'navDivider' }),
+            React.createElement('div', { className: 'smallMuted' }, 'Export & actions'),
+            React.createElement('button', { className: 'navItemGhost', onClick:()=> exportCSV(filtered, `employees_${filter}.csv`) }, 'Export CSV'),
+            React.createElement('button', { className: 'navItemGhost', onClick:()=> { alert("Trigger payroll process (demo)."); } }, 'Run payroll')
+          ),
+          React.createElement('div', { style: { marginTop: 'auto', color:'rgba(255,255,255,0.65)', fontSize:13 } },
+            React.createElement('div', null, 'Last sync: June 6, 2026'),
+            React.createElement('div', { style: { marginTop:8 } }, '© Organization')
+          )
+        ),
+
+        React.createElement('main', { className: 'mainContent' },
+          React.createElement('header', { className: 'topbar' },
+            React.createElement('div', { className: 'searchRow' },
+              React.createElement('input', { placeholder: 'Search name, employee ID, email...', value: query, onChange: e=>{setQuery(e.target.value); setPage(1);} }),
+              React.createElement('select', { value: filter, onChange: e=>{setFilter(e.target.value); setPage(1);} },
+                React.createElement('option', { value: 'all' }, 'All'),
+                React.createElement('option', { value: 'paid' }, 'Paid'),
+                React.createElement('option', { value: 'unpaid' }, 'Unpaid')
+              ),
+              React.createElement('select', { onChange: e => { const v = e.target.value; if(v==="salaryAsc") setSortBy({key:"salary", dir:"asc"}); else if(v==="salaryDesc") setSortBy({key:"salary", dir:"desc"}); else if(v==="name") setSortBy({key:"name", dir:"asc"}); } },
+                React.createElement('option', { value: '' }, 'Sort'),
+                React.createElement('option', { value: 'salaryDesc' }, 'Salary: high → low'),
+                React.createElement('option', { value: 'salaryAsc' }, 'Salary: low → high'),
+                React.createElement('option', { value: 'name' }, 'Name A → Z')
+              ),
+              React.createElement('div', { className: 'topActions' },
+                React.createElement('button', { className: 'btnPrimary', onClick:()=> exportCSV(pageItems, `employees_page${page}.csv`) }, 'Export page')
+              )
+            )
+          ),
+
+          React.createElement('section', { className: 'statsGrid' },
+            React.createElement('div', { className: 'cardStat' },
+              React.createElement('div', { className: 'cardTitle' }, 'Total employees'),
+              React.createElement('div', { className: 'cardValue' }, employees.length.toLocaleString()),
+              React.createElement('div', { className: 'cardSub' }, 'Active workforce')
+            ),
+            React.createElement('div', { className: 'cardStat' },
+              React.createElement('div', { className: 'cardTitle' }, 'Paid employees'),
+              React.createElement('div', { className: 'cardValue highlight' }, totalPaid.toLocaleString()),
+              React.createElement('div', { className: 'cardSub' }, 'Recently paid: ' + employees.filter(e=>e.paid).slice(0,3).map(x=>x.empId).join(", "))
+            ),
+            React.createElement('div', { className: 'cardStat' },
+              React.createElement('div', { className: 'cardTitle' }, 'Unpaid employees'),
+              React.createElement('div', { className: 'cardValue danger' }, totalUnpaid.toLocaleString()),
+              React.createElement('div', { className: 'cardSub' }, 'Requires review')
+            ),
+            React.createElement('div', { className: 'cardChart' },
+              React.createElement('div', { className: 'cardTitle' }, 'Paid vs Unpaid'),
+              React.createElement(BarChart, { paid: totalPaid, unpaid: totalUnpaid })
+            )
+          ),
+
+          React.createElement('section', { className: 'tableSection', 'aria-labelledby': 'tableHeading' },
+            React.createElement('div', { style: { display:'flex', justifyContent:'space-between', alignItems:'center' } },
+              React.createElement('h2', { id: 'tableHeading', className: 'tableTitle' }, 'Employees'),
+              React.createElement('div', { className: 'smallMuted' }, `Showing ${total.toLocaleString()} results`)
+            ),
+
+            React.createElement('div', { className: 'tableWrap', role: 'region', 'aria-label': 'Employee table' },
+              React.createElement('table', { className: 'dataTable', cellSpacing: 0 },
+                React.createElement('thead', null,
+                  React.createElement('tr', null,
+                    React.createElement('th', { onClick: ()=>toggleSort('empId') }, 'Emp ID'),
+                    React.createElement('th', { onClick: ()=>toggleSort('name') }, 'Name'),
+                    React.createElement('th', { onClick: ()=>toggleSort('program') }, 'Dept'),
+                    React.createElement('th', { onClick: ()=>toggleSort('salary') }, 'Salary'),
+                    React.createElement('th', null, 'Status'),
+                    React.createElement('th', null, 'Contact')
+                  )
+                ),
+                React.createElement('tbody', null,
+                  pageItems.map(e => React.createElement('tr', { key: e.id },
+                    React.createElement('td', null, e.empId),
+                    React.createElement('td', null, e.name),
+                    React.createElement('td', null, e.program),
+                    React.createElement('td', null, '₹ ' + e.salary.toLocaleString()),
+                    React.createElement('td', null, React.createElement('span', { className: `badge ${e.paid ? "paid":"unpaid"}` }, e.paid ? "Paid":"Unpaid")),
+                    React.createElement('td', null, React.createElement('a', { href: 'mailto:'+e.email, className: 'link' }, e.email))
+                  ))
+                )
+              )
+            ),
+
+            React.createElement('div', { className: 'pager' },
+              React.createElement('div', { className: 'smallMuted' }, `Page ${page} of ${pages}`),
+              React.createElement('div', { className: 'pagerControls' },
+                React.createElement('button', { onClick: ()=>setPage(1), disabled: page===1 }, '<<'),
+                React.createElement('button', { onClick: ()=>setPage(p=>Math.max(1,p-1)), disabled: page===1 }, '<'),
+                React.createElement('input', { value: page, onChange: e=>{ const v = Number(e.target.value)||1; setPage(Math.min(Math.max(1,v),pages)); } }),
+                React.createElement('button', { onClick: ()=>setPage(p=>Math.min(pages,p+1)), disabled: page===pages }, '>'),
+                React.createElement('button', { onClick: ()=>setPage(pages), disabled: page===pages }, '>>')
+              )
+            )
+          )
+        )
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+  </script>
+</body>
+</html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>श्री सुरुङ्गा खानेपानी तथा सरसफाइ उपभोक्ता संस्था</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f5fbff;
+    color:#333;
+}
+
+/* Navbar */
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    background:rgba(135,206,235,.95);
+    backdrop-filter:blur(10px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:8px;
+    z-index:1000;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.logo{
+    font-size:26px;
+    font-weight:bold;
+    text-align: center;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:20px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#000;
+    font-weight:bold;
+}
+
+
+/* Hero */
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),
+    url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.hero-content h1{
+    font-size:55px;
+    margin-bottom:15px;
+}
+
+.hero-content p{
+    font-size:22px;
+    margin-bottom:20px;
+}
+
+.btn{
+    display:inline-block;
+    background:skyblue;
+    color:black;
+    padding:12px 30px;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:bold;
+}
+
+/* Notice */
+.notice-bar{
+    background:#0099cc;
+    color:white;
+    padding:12px;
+    margin-top:75px;
+    overflow:hidden;
+}
+
+.notice-bar marquee{
+    font-size:18px;
+}
+
+/* Section */
+section{
+    padding:80px 10%;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:36px;
+}
+
+/* Cards */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+/* Counter */
+.counter-section{
+    background:skyblue;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+    text-align:center;
+}
+
+.counter{
+    font-size:45px;
+    font-weight:bold;
+}
+
+/* Gallery */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+/* Committee */
+.team{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.member{
+    background:white;
+    padding:20px;
+    text-align:center;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.member img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:10px;
+}
+
+/* Contact */
+form{
+    max-width:600px;
+    margin:auto;
+}
+
+input,textarea{
+    width:100%;
+    padding:15px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:10px;
+}
+
+button{
+    background:skyblue;
+    border:none;
+    padding:12px 25px;
+    cursor:pointer;
+    border-radius:10px;
+    font-size:16px;
+}
+
+/* Footer */
+footer{
+    background:#0a3d62;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+nav{
+    flex-direction:column;
+}
+
+nav ul{
+    margin-top:10px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.hero-content h1{
+    font-size:35px;
+}
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">💧सुरुङ्गा खानेपानी तथा सरसफाइ उपभोक्ता संस्था <br> कनकाई-०३</div>
+        
+
+    <ul>
+        <li><a href="#home">गृहपृष्ठ</a></li>
+        <li><a href="#about">परिचय</a></li>
+        <li><a href="#service">सेवा</a></li>
+        <li><a href="#gallery">ग्यालरी</a></li>
+        <li><a href="#contact">सम्पर्क</a></li>
+        <li><a href="#" onclick="logout()">लग आउट</a></li>
+    </ul>
+</nav>
+
+<div class="notice-bar">
+<marquee>
+📢 पानी वितरण समय बिहान ५ बजे देखि ९ बजेसम्म | 📢 नयाँ धारा जडान आवेदन खुला | 📢 उपभोक्ताले समयमै महसुल बुझाउनुहोस्
+</marquee>
+</div>
+
+<section class="hero" id="home">
+<div class="hero-content">
+    <h1>स्वच्छ पानी, स्वस्थ जीवन</h1>
+    <p>श्री सुरुङ्गा खानेपानी तथा सरसफाइ उपभोक्ता संस्था</p>
+    <a href="#about" class="btn">थप जान्नुहोस्</a>
+</div>
+</section>
+
+<section id="about">
+<h2 class="title">हाम्रो परिचय</h2>
+
+<div class="card">
+    <p>
+        उपभोक्ताहरूलाई स्वच्छ, सुरक्षित र भरपर्दो खानेपानी
+        उपलब्ध गराउने उद्देश्यले स्थापना गरिएको संस्था।
+        आधुनिक प्रविधि प्रयोग गरी गुणस्तरीय सेवा प्रदान
+        गर्दै आइरहेका छौं।
+    </p>
+</div>
+</section>
+
+<section id="service">
+<h2 class="title">हाम्रा सेवाहरू</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>💧 खानेपानी वितरण</h3>
+<p>नियमित र सुरक्षित पानी वितरण सेवा।</p>
+</div>
+
+<div class="card">
+<h3>🏠 धारा जडान</h3>
+<p>नयाँ धारा जडान तथा मर्मत सेवा।</p>
+</div>
+
+<div class="card">
+<h3>🧹 सरसफाइ</h3>
+<p>स्वास्थ्य र सरसफाइ प्रवर्द्धन कार्यक्रम।</p>
+</div>
+
+<div class="card">
+<h3>📞 गुनासो व्यवस्थापन</h3>
+<p>२४ घण्टा उपभोक्ता सहायता।</p>
+</div>
+
+</div>
+</section>
+
+<section class="counter-section">
+
+<div>
+<h2 class="counter" data-target="5500">0</h2>
+<p>उपभोक्ता</p>
+</div>
+
+<div>
+<h2 class="counter" data-target="28">0</h2>
+<p>कर्मचारी</p>
+</div>
+
+<div>
+<h2 class="counter" data-target="20">0</h2>
+<p>वर्ष अनुभव</p>
+</div>
+
+<div>
+<h2 class="counter" data-target="98">0</h2>
+<p>% सन्तुष्टि</p>
+</div>
+
+</section>
+
+<section>
+<h2 class="title">कार्यसमिति</h2>
+
+<div class="team">
+
+<div class="member">
+<img src="https://i.pravatar.cc/200?img=1">
+<h3>रूप नारायण खतिवडा</h3>
+<p>अध्यक्ष</p>
+</div>
+
+<div class="member">
+<img src="https://i.pravatar.cc/200?img=2">
+<h3>उपाध्यक्ष</h3>
+<p>कार्यसमिति</p>
+</div>
+
+<div class="member">
+<img src="https://i.pravatar.cc/200?img=3">
+<h3>सचिव</h3>
+<p>कार्यसमिति</p>
+</div>
+
+<div class="member">
+<img src="https://i.pravatar.cc/200?img=4">
+<h3>कोषाध्यक्ष</h3>
+<p>कार्यसमिति</p>
+</div>
+
+</div>
+</section>
+
+<section id="gallery">
+<h2 class="title">फोटो ग्यालरी</h2>
+
+<div class="gallery">
+
+<img src="../images/5.jpg">
+<img src="../images/water1.jpg">
+<img src="../images/water2.jpg">
+
+</div>
+</section>
+
+<section id="contact">
+<h2 class="title">सम्पर्क गर्नुहोस्</h2>
+
+<form>
+
+<input type="text" placeholder="तपाईंको नाम">
+
+<input type="email" placeholder="इमेल">
+
+<textarea rows="5" placeholder="सन्देश"></textarea>
+
+<button type="submit">पठाउनुहोस्</button>
+
+</form>
+</section>
+
+<footer>
+<h3>श्री सुरुङ्गा खानेपानी तथा सरसफाइ उपभोक्ता संस्था</h3>
+<p>कनकाई नगरपालिका - ३, झापा</p>
+<p>☎ 023-552495 | ✉ surungakpn@gmail.com</p>
+<p>© 2026 All Rights Reserved</p>
+</footer>
+
+<script>
+const counters=document.querySelectorAll(".counter");
+
+counters.forEach(counter=>{
+
+const update=()=>{
+
+const target=+counter.getAttribute("data-target");
+const count=+counter.innerText;
+
+const increment=target/100;
+
+if(count<target){
+counter.innerText=Math.ceil(count+increment);
+setTimeout(update,20);
+}else{
+counter.innerText=target;
+}
+}
+
+update();
+
+});
+
+
+function logout() {
+    sessionStorage.removeItem("loggedIn");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

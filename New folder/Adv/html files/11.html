@@ -1,0 +1,62 @@
+Letter typing animation with css, js:
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <style>
+      div {
+        font-size: 5rem;
+        width: 100%;
+        text-align: center;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      #word::after {
+        content: "";
+        height: 100px;
+        width: 1px;
+        border: 1px solid black;
+        animation: blink 0.3s ease-in-out alternate infinite;
+      }
+
+      @keyframes blink {
+        from {
+          opacity: 1;
+        }
+        to {
+          opacity: 0;
+        }
+      }
+    </style>
+    <div id="word"></div>
+
+    <script>
+      let colors = ["red", "green", "blue", "yellow", "purple"];
+      let wordEl = document.getElementById("word");
+      let word = "Hello World";
+      let delay = 0;
+      let display = "";
+      Array.from(word).forEach((el) => {
+        let randomColor = colors[Math.floor(Math.random() * colors.length)];
+        let createSpan = document.createElement("span");
+        createSpan.style.color = randomColor.toString();
+        createSpan.textContent = el;
+        display += createSpan;
+
+        setTimeout(() => {
+          wordEl.appendChild(createSpan);
+        }, delay);
+
+        delay += 600;
+      });
+    </script>
+  </body>
+</html>

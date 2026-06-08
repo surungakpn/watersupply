@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Student Registration</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1724;--card:#0b1220;--muted:#98a3b2;--accent:#60e0c8;--danger:#ff7a7a;
+  --radius:14px; color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;color:#e8f0f6}
+body{
+  background:
+    radial-gradient(800px 400px at 10% 10%, rgba(96,224,200,0.06), transparent 8%),
+    linear-gradient(180deg,#071027 0%, #061024 100%);
+  display:flex;align-items:center;justify-content:center;padding:28px;
+}
+
+/* layout */
+.container{width:100%;max-width:1100px;display:grid;grid-template-columns:1fr 520px;gap:26px;align-items:stretch}
+.left{
+  padding:28px;border-radius:var(--radius);
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow:0 12px 40px rgba(2,6,23,0.6);
+  min-height:640px;display:flex;flex-direction:column;gap:18px;
+}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#34d399,#06b6d4);display:grid;place-items:center;font-weight:700;color:#022}
+h1{margin:0;font-size:24px}
+.lead{color:var(--muted);margin:0}
+
+/* card right */
+.card{
+  padding:22px;border-radius:var(--radius);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow:0 14px 48px rgba(2,6,23,0.6);overflow:auto;max-height:720px;
+}
+
+/* form */
+form{display:flex;flex-direction:column;gap:12px}
+.section-title{font-size:13px;color:var(--muted);margin:6px 0 2px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:6px}
+label{font-size:13px;color:var(--muted)}
+input[type="text"],input[type="email"],input[type="date"],input[type="tel"],select,textarea{
+  background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 12px;border-radius:10px;color:inherit;font-size:14px;outline:none;
+}
+input:focus,select:focus,textarea:focus{box-shadow:0 8px 24px rgba(6,182,212,0.06);border-color:rgba(96,224,200,0.22);transform:translateY(-1px)}
+textarea{min-height:84px;resize:vertical;padding-top:10px}
+
+/* small controls */
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.checkbox{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13px}
+.helper{font-size:13px;color:var(--muted)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,#34d399,#06b6d4);color:#022;font-weight:700;border:none;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+.small{font-size:13px;color:var(--muted)}
+
+/* progress */
+.progress{height:8px;background:rgba(255,255,255,0.04);border-radius:999px;overflow:hidden}
+.progress > i{display:block;height:100%;background:linear-gradient(90deg,#60e0c8,#38bdf8);width:0%}
+
+/* file preview */
+.avatar{width:84px;height:84px;border-radius:12px;background:rgba(255,255,255,0.03);display:grid;place-items:center;overflow:hidden;border:1px dashed rgba(255,255,255,0.04)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+
+/* error */
+.error{color:var(--danger);font-size:13px;padding:8px;background:rgba(255,120,120,0.04);border-radius:8px;border:1px solid rgba(255,120,120,0.06)}
+
+/* responsive */
+@media (max-width:980px){.container{grid-template-columns:1fr;max-width:720px}.left{order:2}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="container" aria-labelledby="regHeading">
+  <section class="left" aria-hidden="false">
+    <div class="brand">
+      <div class="logo">SR</div>
+      <div>
+        <div style="font-weight:700">Student Registration</div>
+        <div class="small">Comprehensive enrollment form</div>
+      </div>
+    </div>
+    <h1 id="regHeading">Register a new student</h1>
+    <p class="lead">Fill all required fields. You can save as draft, upload necessary documents, and review before submission.</p>
+
+    <div class="section">
+      <div class="section-title">Form progress</div>
+      <div class="progress" aria-hidden="true"><i id="progBar" style="width:18%"></i></div>
+      <div class="row" style="justify-content:space-between">
+        <div class="small" id="progressText">Step 1 of 4</div>
+        <div class="small">Required fields marked *</div>
+      </div>
+    </div>
+
+    <div style="margin-top:auto;color:var(--muted);font-size:13px">
+      Tip: Use the "Save Draft" button to continue later. Uploaded documents are for demo only — replace with secure uploads in production.
+    </div>
+  </section>
+
+  <section class="card" aria-label="Student registration form">
+    <form id="regForm" novalidate>
+      <!-- Personal -->
+      <div class="section-title">Personal information</div>
+      <div class="grid">
+        <div class="field">
+          <label>First name *</label>
+          <input name="firstName" id="firstName" type="text" autocomplete="given-name" required>
+        </div>
+        <div class="field">
+          <label>Last name *</label>
+          <input name="lastName" id="lastName" type="text" autocomplete="family-name" required>
+        </div>
+
+        <div class="field">
+          <label>Date of birth *</label>
+          <input name="dob" id="dob" type="date" required>
+        </div>
+        <div class="field">
+          <label>Gender</label>
+          <select name="gender" id="gender">
+            <option value="">Prefer not to say</option>
+            <option>Female</option><option>Male</option><option>Non-binary</option><option>Other</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label>Upload photo (optional)</label>
+          <div class="row">
+            <div class="avatar" id="avatarPreview"><span class="small">No photo</span></div>
+            <div style="flex:1;display:flex;gap:8px;align-items:center">
+              <input id="photo" type="file" accept="image/*" style="flex:1">
+              <button type="button" class="btn ghost" id="removePhoto">Remove</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div class="section-title">Contact details</div>
+      <div class="grid">
+        <div class="field">
+          <label>Email *</label>
+          <input name="email" id="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label>Phone *</label>
+          <input name="phone" id="phone" type="tel" autocomplete="tel" required placeholder="+1 555 000 0000">
+        </div>
+
+        <div class="field full">
+          <label>Address *</label>
+          <input name="address" id="address" type="text" required placeholder="Street, building, apt">
+        </div>
+
+        <div class="field">
+          <label>City *</label>
+          <input name="city" id="city" type="text" required>
+        </div>
+        <div class="field">
+          <label>Postal code</label>
+          <input name="zip" id="zip" type="text">
+        </div>
+      </div>
+
+      <!-- Guardian -->
+      <div class="section-title">Guardian / Emergency contact</div>
+      <div class="grid">
+        <div class="field">
+          <label>Is student a minor? *</label>
+          <div class="row">
+            <label class="checkbox"><input type="radio" name="minor" value="yes" checked> Yes</label>
+            <label class="checkbox"><input type="radio" name="minor" value="no"> No</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Guardian name</label>
+          <input name="guardianName" id="guardianName" type="text">
+        </div>
+        <div class="field">
+          <label>Guardian phone</label>
+          <input name="guardianPhone" id="guardianPhone" type="tel">
+        </div>
+        <div class="field full">
+          <label>Emergency contact</label>
+          <input name="emContact" id="emContact" type="text" placeholder="Name — Phone">
+        </div>
+      </div>
+
+      <!-- Academic -->
+      <div class="section-title">Academic information</div>
+      <div class="grid">
+        <div class="field">
+          <label>Registration number</label>
+          <input name="regNo" id="regNo" type="text">
+        </div>
+        <div class="field">
+          <label>Program / Course *</label>
+          <select id="program" name="program" required>
+            <option value="">Select a program</option>
+            <option>Computer Science</option><option>Business</option><option>Engineering</option><option>Arts</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Year / Intake</label>
+          <select id="year" name="year">
+            <option>2026</option><option>2025</option><option>2024</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Previous school</label>
+          <input name="prevSchool" id="prevSchool" type="text">
+        </div>
+
+        <div class="field full">
+          <label>Notes / special needs</label>
+          <textarea name="notes" id="notes" placeholder="Allergies, accessibility needs, etc."></textarea>
+        </div>
+      </div>
+
+      <!-- Documents -->
+      <div class="section-title">Documents</div>
+      <div class="grid">
+        <div class="field">
+          <label>Transcript (PDF)</label>
+          <input id="transcript" type="file" accept=".pdf">
+        </div>
+        <div class="field">
+          <label>ID document</label>
+          <input id="idDoc" type="file" accept="image/*,.pdf">
+        </div>
+        <div class="field full">
+          <label>Password *</label>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input id="password" name="password" type="password" required style="flex:1">
+            <button type="button" id="togglePw" class="btn ghost" aria-pressed="false">Show</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="formError" class="error" style="display:none"></div>
+
+      <div style="display:flex;gap:10px;margin-top:8px;align-items:center">
+        <button type="submit" class="btn" id="submitBtn">Submit registration</button>
+        <button type="button" class="btn ghost" id="saveDraft">Save draft</button>
+        <div style="margin-left:auto" class="small">Fields with * are required</div>
+      </div>
+
+    </form>
+  </section>
+</main>
+
+<script>
+(function(){
+  const form = document.getElementById('regForm');
+  const prog = document.getElementById('progBar');
+  const progressText = document.getElementById('progressText');
+  const formError = document.getElementById('formError');
+
+  // photo preview
+  const photoInput = document.getElementById('photo');
+  const avatar = document.getElementById('avatarPreview');
+  const removePhoto = document.getElementById('removePhoto');
+  photoInput.addEventListener('change', e=>{
+    const file = e.target.files[0];
+    if(!file) return;
+    if(!file.type.startsWith('image/')) return;
+    const url = URL.createObjectURL(file);
+    avatar.innerHTML = '<img src="'+url+'" alt="photo">';
+  });
+  removePhoto.addEventListener('click', ()=>{ photoInput.value=''; avatar.innerHTML = '<span class="small">No photo</span>'; });
+
+  // toggle password
+  const pw = document.getElementById('password');
+  const toggle = document.getElementById('togglePw');
+  toggle.addEventListener('click', ()=>{
+    const showing = pw.type==='text';
+    pw.type = showing ? 'password' : 'text';
+    toggle.setAttribute('aria-pressed', String(!showing));
+    toggle.textContent = showing ? 'Show' : 'Hide';
+    pw.focus();
+  });
+
+  // simple progress based on filled required fields
+  function updateProgress(){
+    const required = Array.from(form.querySelectorAll('[required]'));
+    const filled = required.filter(i=>i.value && i.value.trim() !== '');
+    const pct = Math.round((filled.length / required.length) * 100);
+    prog.style.width = pct + '%';
+    // map to steps
+    let step = 1;
+    if(pct > 70) step = 4;
+    else if(pct > 45) step = 3;
+    else if(pct > 20) step = 2;
+    progressText.textContent = 'Step '+step+' of 4';
+  }
+  form.addEventListener('input', updateProgress);
+  updateProgress();
+
+  // Save draft (localStorage demo)
+  document.getElementById('saveDraft').addEventListener('click', ()=>{
+    const data = new FormData(form);
+    const obj = {};
+    for(const [k,v] of data.entries()) obj[k]=v;
+    localStorage.setItem('studentDraft', JSON.stringify(obj));
+    alert('Draft saved locally (demo).');
+  });
+
+  // load draft if exists
+  const draft = localStorage.getItem('studentDraft');
+  if(draft){
+    try{
+      const obj = JSON.parse(draft);
+      for(const k in obj){
+        const el = form.querySelector('[name="'+k+'"]');
+        if(!el) continue;
+        if(el.type === 'file') continue;
+        el.value = obj[k];
+      }
+      updateProgress();
+    }catch(e){}
+  }
+
+  // validation
+  function showError(msg){
+    formError.style.display = 'block';
+    formError.textContent = msg;
+    setTimeout(()=> formError.style.display = 'none', 6000);
+  }
+
+  form.addEventListener('submit', e=>{
+    e.preventDefault();
+    // basic checks
+    const first = document.getElementById('firstName').value.trim();
+    const last = document.getElementById('lastName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const program = document.getElementById('program').value;
+    const password = document.getElementById('password').value;
+
+    if(!first || !last) return showError('First and last name are required.');
+    if(!email || !/^\S+@\S+\.\S+$/.test(email)) return showError('Valid email is required.');
+    if(!phone) return showError('Phone number is required.');
+    if(!program) return showError('Please select a program.');
+    if(!password || password.length < 6) return showError('Password must be at least 6 characters.');
+
+    // simulate upload/submit
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.textContent = 'Submitting...'; submitBtn.disabled = true;
+    setTimeout(()=>{
+      submitBtn.textContent = 'Submit registration'; submitBtn.disabled = false;
+      alert('Registration submitted (demo). Replace with real backend submission.');
+      form.reset();
+      updateProgress();
+      avatar.innerHTML = '<span class="small">No photo</span>';
+    }, 900);
+  });
+})();
+</script>

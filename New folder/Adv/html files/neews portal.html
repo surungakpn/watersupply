@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE GLOBAL CHRONICLE | Premium News Network</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Cinzel for NYT Title, Inter for BBC/CNN clean body text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@300;400;600;700;800&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS RESET & GENERAL VARIABLES */
+        :root {
+            --nyt-black: #111111;
+            --cnn-red: #cc0000;
+            --bbc-slate: #222222;
+            --text-gray: #444444;
+            --light-bg: #f8f9fa;
+            --border-color: #dfdfdf;
+            --accent-blue: #0066cc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: var(--nyt-black);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--accent-blue);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: var(--border-color);
+            margin: 15px 0;
+        }
+
+        /* 1. TOP UTILITY BAR */
+        .top-bar {
+            border-bottom: 1px solid var(--border-color);
+            font-size: 12px;
+            padding: 8px 0;
+            background: #ffffff;
+            color: var(--text-gray);
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar-left span {
+            margin-right: 15px;
+            font-weight: 500;
+        }
+
+        .top-bar-right a {
+            margin-left: 15px;
+            font-weight: 600;
+        }
+
+        .live-badge {
+            background: var(--cnn-red);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* 2. MAIN LOGO HEADER (NYT Style) */
+        .main-header {
+            padding: 20px 0 10px 0;
+            text-align: center;
+            border-bottom: 4px double var(--nyt-black);
+        }
+
+        .main-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+            color: var(--nyt-black);
+            margin-bottom: 5px;
+        }
+
+        .main-logo span {
+            color: var(--cnn-red);
+        }
+
+        /* 3. NAVIGATION MENU (BBC/CNN Premium Feel) */
+        .main-nav {
+            background: #ffffff;
+            border-bottom: 1px solid var(--nyt-black);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .menu-links li a {
+            display: block;
+            padding: 15px 18px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .menu-links li a.active {
+            border-bottom: 3px solid var(--cnn-red);
+            color: var(--cnn-red);
+        }
+
+        .menu-links li a:hover {
+            background: var(--light-bg);
+            color: var(--accent-blue);
+        }
+
+        .nav-search-profile {
+            display: flex;
+            gap: 20px;
+            font-size: 16px;
+            color: var(--text-gray);
+            cursor: pointer;
+        }
+
+        /* 4. BREAKING NEWS TICKER */
+        .ticker-wrap {
+            background: var(--bbc-slate);
+            color: white;
+            padding: 10px 0;
+            font-size: 14px;
+        }
+
+        .ticker-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .ticker-title {
+            background: var(--cnn-red);
+            padding: 4px 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 12px;
+            margin-right: 15px;
+            letter-spacing: 1px;
+        }
+
+        .ticker-text {
+            font-weight: 500;
+        }
+
+        /* 5. HERO GRID LAYOUT (The Complex Newsroom Structure) */
+        .news-grid-system {
+            margin-top: 25px;
+            display: grid;
+            grid-template-columns: 3fr 6fr 3fr;
+            gap: 20px;
+        }
+
+        /* Left Column: Opinion & Briefs */
+        .left-col {
+            border-right: 1px solid var(--border-color);
+            padding-right: 15px;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            border-bottom: 2px solid var(--nyt-black);
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .brief-card {
+            margin-bottom: 20px;
+        }
+
+        .brief-card span {
+            color: var(--cnn-red);
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .brief-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin: 5px 0;
+        }
+
+        .brief-card p {
+            font-size: 13px;
+            color: var(--text-gray);
+            line-height: 1.4;
+        }
+
+        /* Center Column: Main Headline (The Heavyweight Impact) */
+        .center-col {
+            padding: 0 5px;
+        }
+
+        .main-hero-story img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .main-hero-story .meta-category {
+            color: var(--cnn-red);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-top: 12px;
+            display: inline-block;
+        }
+
+        .main-hero-story h1 {
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1.15;
+            margin: 8px 0 12px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .main-hero-story p {
+            font-size: 15px;
+            color: var(--text-gray);
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .author-tag {
+            font-size: 12px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        /* Right Column: Trending / Latest (BBC Style List) */
+        .right-col {
+            border-left: 1px solid var(--border-color);
+            padding-left: 15px;
+        }
+
+        .trending-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+
+        .trending-number {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--border-color);
+            line-height: 1;
+        }
+
+        .trending-text h5 {
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        /* 6. SECONDARY MULTI-COLUMN CARDS (CNN Video/Global Grid) */
+        .video-section-wrapper {
+            background: #111111;
+            color: white;
+            padding: 40px 0;
+            margin-top: 40px;
+        }
+
+        .video-section-wrapper .section-title {
+            border-color: white;
+            color: white;
+        }
+
+        .sub-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .news-card {
+            background: transparent;
+            overflow: hidden;
+        }
+
+        .news-card.dark-theme h4 {
+            color: white;
+        }
+
+        .news-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .news-card:hover img {
+            transform: scale(1.03);
+            opacity: 0.9;
+        }
+
+        .news-card h4 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-top: 10px;
+            line-height: 1.4;
+            color: var(--nyt-black);
+        }
+
+        .news-card .time-stamp {
+            font-size: 11px;
+            color: #888;
+            margin-top: 5px;
+            display: block;
+        }
+
+        /* 7. PREMIUM FOOTER */
+        footer {
+            background: var(--bbc-slate);
+            color: #ffffff;
+            padding: 50px 0 20px 0;
+            margin-top: 50px;
+            font-size: 14px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 40px;
+            border-bottom: 1px solid #444;
+            padding-bottom: 30px;
+        }
+
+        .footer-about h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .footer-about p {
+            color: #bbb;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .footer-links-col h4 {
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            color: var(--cnn-red);
+        }
+
+        .footer-links-col ul {
+            list-style: none;
+        }
+
+        .footer-links-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links-col ul li a {
+            color: #ccc;
+            font-size: 13px;
+        }
+
+        .footer-links-col ul li a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            font-size: 12px;
+            color: #888;
+        }
+
+        /* 8. RESPONSIVE DESIGN */
+        @media (max-width: 1024px) {
+            .news-grid-system {
+                grid-template-columns: 1fr;
+            }
+            .left-col, .right-col {
+                border: none;
+                padding: 0;
+            }
+            .sub-cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-links {
+                display: none; /* Mobile menu can be toggled via JS */
+            }
+            .main-logo {
+                font-size: 32px;
+            }
+            .sub-cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. TOP UTILITY BAR -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left">
+                <span><i class="fa-regular fa-calendar-days"></i> Friday, June 5, 2026</span>
+                <span><i class="fa-solid fa-location-dot"></i> Global Edition</span>
+            </div>
+            <div class="top-bar-right">
+                <a href="#"><span class="live-badge">LIVE</span> Watch CNN/BBC TV</a>
+                <a href="#" style="color: var(--cnn-red);">Subscribe Now</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. NYT STYLE LOGO HEADER -->
+    <header class="main-header">
+        <div class="container">
+            <div class="main-logo">The Global <span>Chronicle</span></div>
+            <p style="font-size: 12px; font-style: italic; color: var(--text-gray); letter-spacing: 1px;">
+                "The Truth Demands Witness" • Independent Journalism Since 2026
+            </p>
+        </div>
+    </header>
+
+    <!-- 3. MAIN NAVIGATION MENU -->
+    <nav class="main-nav">
+        <div class="container nav-container">
+            <ul class="menu-links">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#">World</a></li>
+                <li><a href="#">Politics</a></li>
+                <li><a href="#">Business</a></li>
+                <li><a href="#">Technology</a></li>
+                <li><a href="#">Science</a></li>
+                <li><a href="#">Health</a></li>
+                <li><a href="#">Opinion</a></li>
+                <li><a href="#">Style & Arts</a></li>
+            </ul>
+            <div class="nav-search-profile">
+                <i class="fa-solid fa-magnifying-glass" title="Search"></i>
+                <i class="fa-regular fa-user" title="Account"></i>
+                <i class="fa-solid fa-bars" title="Menu" style="display: inline-block;"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 4. BREAKING NEWS TICKER -->
+    <div class="ticker-wrap">
+        <div class="container ticker-container">
+            <div class="ticker-title">Breaking News</div>
+            <div class="ticker-text">
+                <marquee behavior="scroll" direction="left" scrollamount="6">
+                    🚨 Global Summit 2026: World leaders gather in Geneva to sign historic AI Regulation Pact. • 📉 Wall Street dips 1.2% ahead of Federal Reserve interest rate decision. • 🚀 Mars Exploration: Space Agency confirms discovery of fresh liquid water signatures under polar ice caps.
+                </marquee>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. THREE COLUMN HERO NEWSROOM SYSTEM -->
+    <main class="container">
+        <div class="news-grid-system">
+            
+            <!-- Left Column: Short Briefs / Opinion -->
+            <div class="left-col">
+                <div class="section-title">Analysis & Opinion</div>
+                
+                <div class="brief-card">
+                    <span>Opinion</span>
+                    <a href="#"><h4>किन विश्व अर्थतन्त्र अहिले नयाँ मोडमा उभिएको छ?</h4></a>
+                    <p>An in-depth analysis of financial adjustments happening globally this quarter...</p>
+                    <hr>
+                </div>
+
+                <div class="brief-card">
+                    <span>Climate Change</span>
+                    <a href="#"><h4>Rising Sea Levels: New Satellites Reveal Shocking Data</h4></a>
+                    <p>The pace of coastal erosion has doubled over the last 24 months, experts warn.</p>
+                    <hr>
+                </div>
+
+                <div class="brief-card">
+                    <span>Silicon Valley</span>
+                    <a href="#"><h4>The Death of the Traditional Smartphone?</h4></a>
+                    <p>Next-gen neural implants and holographic eyewear take center stage this year.</p>
+                </div>
+            </div>
+
+            <!-- Center Column: Main Big Headline Story -->
+            <div class="center-col">
+                <div class="main-hero-story">
+                    <a href="#">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200" alt="Main Story News Image">
+                    </a>
+                    <span class="meta-category">Science & Deep Tech</span>
+                    <a href="#">
+                        <h1>Quantum Computing Reaches Quantum Supremacy: What It Means for Global Security</h1>
+                    </a>
+                    <p>
+                        In a monumental breakthrough, scientists have successfully stabilized a 10,000-qubit processor. This development marks the formal beginning of the quantum era, threatening existing encryption frameworks while promising cures to diseases within days instead of decades. 
+                    </p>
+                    <div class="author-tag">By Jonathan Cross • 4 Min Read</div>
+                </div>
+            </div>
+
+            <!-- Right Column: BBC Inspired Trending List -->
+            <div class="right-col">
+                <div class="section-title">Most Read Stories</div>
+                
+                <div class="trending-item">
+                    <div class="trending-number">1</div>
+                    <div class="trending-text">
+                        <a href="#"><h5>Europe faces unprecedented heatwave as June temperatures shatter 50-year record.</h5></a>
+                    </div>
+                </div>
+                <hr>
+
+                <div class="trending-item">
+                    <div class="trending-number">2</div>
+                    <div class="trending-text">
+                        <a href="#"><h5>नेपालमा जलविद्युत र पर्यटन क्षेत्रमा ऐतिहासिक वैदेशिक लगानी भित्रिँदै।</h5></a>
+                    </div>
+                </div>
+                <hr>
+
+                <div class="trending-item">
+                    <div class="trending-number">3</div>
+                    <div class="trending-text">
+                        <a href="#"><h5>Tech Giants face massive antitrust lawsuits over cloud data monopoly.</h5></a>
+                    </div>
+                </div>
+                <hr>
+
+                <div class="trending-item">
+                    <div class="trending-number">4</div>
+                    <div class="trending-text">
+                        <a href="#"><h5>Health Update: New single-dose vaccine for Malaria approved by WHO.</h5></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- 6. CNN STYLE DARK BANNER (Video/Photo Journalism) -->
+    <section class="video-section-wrapper">
+        <div class="container">
+            <div class="section-title">Spotlight & Multimedia</div>
+            
+            <div class="sub-cards-grid">
+                <!-- Card 1 -->
+                <div class="news-card dark-theme">
+                    <a href="#"><img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?q=80&w=600" alt="Space Video"></a>
+                    <a href="#"><h4>Inside the Crewed Mission Launch to Deep Asteroid Belt</h4></a>
+                    <span class="time-stamp"><i class="fa-regular fa-clock"></i> 12 Hours Ago</span>
+                </div>
+                <!-- Card 2 -->
+                <div class="news-card dark-theme">
+                    <a href="#"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=600" alt="Architecture"></a>
+                    <a href="#"><h4>How Smart Mega-Cities are Redefining Future Green Living</h4></a>
+                    <span class="time-stamp"><i class="fa-regular fa-clock"></i> 1 Day Ago</span>
+                </div>
+                <!-- Card 3 -->
+                <div class="news-card dark-theme">
+                    <a href="#"><img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?q=80&w=600" alt="Finance"></a>
+                    <a href="#"><h4>Cryptocurrency vs Central Bank Digital Currencies: The Final Clash</h4></a>
+                    <span class="time-stamp"><i class="fa-regular fa-clock"></i> 2 Days Ago</span>
+                </div>
+                <!-- Card 4 -->
+                <div class="news-card dark-theme">
+                    <a href="#"><img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=600" alt="Music Festival"></a>
+                    <a href="#"><h4>Global Arts Festival Returns to Sub-Continent with Grandeur</h4></a>
+                    <span class="time-stamp"><i class="fa-regular fa-clock"></i> 3 Days Ago</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. PREMIUM MASTER FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                
+                <div class="footer-about">
+                    <h3>The Global Chronicle</h3>
+                    <p>We provide award-winning, trusted, and unbiased global journalism. Operating from 14 international bureaus, our mission is to deliver news with clarity, context, and complete honesty.</p>
+                </div>
+
+                <div class="footer-links-col">
+                    <h4>Networks</h4>
+                    <ul>
+                        <li><a href="#">Chronicle TV Live</a></li>
+                        <li><a href="#">Audio & Podcasts</a></li>
+                        <li><a href="#">Newsletters</a></li>
+                        <li><a href="#">Premium Apps</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press Room</a></li>
+                        <li><a href="#">Advertise with Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-col">
+                    <h4>Privacy & Terms</h4>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Settings</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 The Global Chronicle Network. All rights reserved. Powered by premium editorial systems.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

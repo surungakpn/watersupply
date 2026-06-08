@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Bootstrap Image Popup Gallery</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        background: #f4f6f9;
+      }
+
+      #typingText {
+        font-size: 50px;
+        font-weight: bold;
+        text-align: center;
+        display: inline-block;
+        min-height: 70px;
+      }
+
+      .title-box {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .gallery img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        cursor: pointer;
+        border-radius: 12px;
+        transition: 0.4s;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .gallery img:hover {
+        transform: scale(1.05);
+      }
+
+      .modal-body img {
+        width: 100%;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container mt-5">
+      <div class="title-box">
+        <span id="typingText"></span>
+      </div>
+
+      <div class="row gallery g-4">
+        <div class="col-md-4">
+          <img
+            src="5.jpg"
+            alt="Image 1"
+            onclick="showImage(this.src)"
+            data-bs-toggle="modal"
+            data-bs-target="#imageModal"
+          />
+        </div>
+
+        <div class="col-md-4">
+          <img
+            src="6.jpg"
+            alt="Image 2"
+            onclick="showImage(this.src)"
+            data-bs-toggle="modal"
+            data-bs-target="#imageModal"
+          />
+        </div>
+
+        <div class="col-md-4">
+          <img
+            src="7.jpg"
+            alt="Image 3"
+            onclick="showImage(this.src)"
+            data-bs-toggle="modal"
+            data-bs-target="#imageModal"
+          />
+        </div>
+
+        <div class="col-md-4">
+          <img
+            src="8.jpg"
+            alt="Image 4"
+            onclick="showImage(this.src)"
+            data-bs-toggle="modal"
+            data-bs-target="#imageModal"
+          />
+        </div>
+
+        <div class="col-md-4">
+          <img
+            src="9.jpg"
+            alt="Image 5"
+            onclick="showImage(this.src)"
+            data-bs-toggle="modal"
+            data-bs-target="#imageModal"
+          />
+        </div>
+
+        <div class="col-md-4">
+          <img
+            src="10.jpg"
+            alt="Image 6"
+            onclick="showImage(this.src)"
+            data-bs-toggle="modal"
+            data-bs-target="#imageModal"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="imageModal" tabindex="-1">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Image Preview</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+
+          <div class="modal-body text-center">
+            <img id="popupImage" src="" alt="Popup Image" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      function showImage(imageSrc) {
+        document.getElementById("popupImage").src = imageSrc;
+      }
+
+      const text = "IMAGE GALLERY";
+      const colors = [
+        "red",
+        "blue",
+        "green",
+        "orange",
+        "purple",
+        "deeppink",
+        "brown",
+      ];
+
+      let index = 0;
+
+      function animateText() {
+        if (index <= text.length) {
+          let output = "";
+
+          for (let i = 0; i < index; i++) {
+            output += `<span style="color:${colors[i % colors.length]}">${text[i]}</span>`;
+          }
+
+          document.getElementById("typingText").innerHTML = output;
+
+          index++;
+
+          if (index <= text.length) {
+            setTimeout(animateText, 400);
+          }
+        }
+      }
+
+      animateText();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+Simple light on of design using js:
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Functions</title>
+  </head>
+  <body>
+    <style>
+      .bulb-container {
+        position: relative;
+        width: 200px;
+        margin: auto;
+      }
+
+      .light {
+        position: absolute;
+        inset: 0;
+        background: transparent;
+      }
+
+      .bulb {
+        width: 100%;
+        position: relative;
+        z-index: 1;
+        
+      }
+
+      .light {
+        position: absolute;
+        top: 23px;
+        left: 60px;
+        width: 79px;
+        height: 60px;
+        border-radius: 50%;
+        background: transparent;
+        transition: 0.3s;
+      }
+
+      .light.on {
+        background: yellow;
+        box-shadow:
+          0 0 20px yellow,
+          0 0 40px yellow,
+          0 0 80px yellow;
+      }
+    </style>
+    <div class="bulb-container">
+      <div class="light"></div>
+      <img class="bulb" src="bulb.png" alt="" />
+    </div>
+
+    <button id="btn">Click Me</button>
+
+    <script>
+      const light = document.querySelector(".light");
+      const button = document.getElementById("btn");
+
+      button.addEventListener("click", () => {
+        light.classList.toggle("on");
+      });
+    </script>
+  </body>
+</html>

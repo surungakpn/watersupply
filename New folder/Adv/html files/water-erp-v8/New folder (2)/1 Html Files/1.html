@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water ERP v7 SaaS</title>
+
+<style>
+
+/* ================= THEME ================= */
+:root{
+--bg:#0b1220;
+--card:rgba(255,255,255,0.06);
+--blue:#38bdf8;
+--text:white;
+}
+
+body.light{
+--bg:#f4f8ff;
+--card:white;
+--text:#0b1220;
+}
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:var(--bg);
+color:var(--text);
+display:flex;
+}
+
+/* ================= LOGIN ================= */
+.login{
+height:100vh;
+width:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.box{
+background:var(--card);
+padding:30px;
+border-radius:15px;
+backdrop-filter:blur(10px);
+}
+
+input,select{
+padding:10px;
+margin:5px;
+width:250px;
+border:none;
+border-radius:8px;
+outline:none;
+}
+
+button{
+padding:10px;
+width:250px;
+border:none;
+background:var(--blue);
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar{
+width:240px;
+height:100vh;
+background:var(--card);
+backdrop-filter:blur(10px);
+padding:15px;
+display:none;
+flex-direction:column;
+gap:10px;
+}
+
+.sidebar h2{
+color:var(--blue);
+}
+
+.menu button{
+width:100%;
+text-align:left;
+background:transparent;
+border:none;
+color:var(--text);
+padding:10px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.menu button:hover{
+background:var(--blue);
+}
+
+/* ================= MAIN ================= */
+.main{
+flex:1;
+padding:15px;
+display:none;
+}
+
+/* ================= CARDS ================= */
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+}
+
+.card{
+background:var(--card);
+padding:20px;
+border-radius:15px;
+text-align:center;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.card h2{
+color:var(--blue);
+}
+
+/* ================= TABLE ================= */
+table{
+width:100%;
+margin-top:15px;
+border-collapse:collapse;
+background:var(--card);
+border-radius:10px;
+overflow:hidden;
+}
+
+th,td{
+padding:10px;
+border-bottom:1px solid #334155;
+}
+
+/* ================= BUTTONS ================= */
+.edit{background:orange;border:none;padding:5px;}
+.del{background:red;border:none;padding:5px;}
+.print{background:green;border:none;padding:5px;}
+
+/* ================= PAGE ================= */
+.page{display:none;}
+.active{display:block;}
+
+/* ================= TOAST ================= */
+.toast{
+position:fixed;
+bottom:20px;
+right:20px;
+background:var(--blue);
+padding:10px;
+border-radius:8px;
+display:none;
+}
+
+/* ================= CHART ================= */
+canvas{
+margin-top:15px;
+background:var(--card);
+border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="login" id="login">
+
+<div class="box">
+
+<h2>💧 Water ERP v7</h2>
+
+<input id="user" placeholder="Username">
+<input type="password" id="pass" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+</div>
+
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+
+<h2>💧 ERP v7</h2>
+
+<div class="menu">
+
+<button onclick="show('dashboard')">📊 Dashboard</button>
+<button onclick="show('customers')">👥 Customers</button>
+<button onclick="show('billing')">💰 Billing</button>
+
+<button onclick="toggleTheme()">🌙 Theme</button>
+<button onclick="exportData()">⬇ Export</button>
+<button onclick="logout()">🚪 Logout</button>
+
+</div>
+
+</div>
+
+<!-- MAIN -->
+<div class="main" id="main">
+
+<!-- DASHBOARD -->
+<div class="page active" id="dashboard">
+
+<div class="cards">
+
+<div class="card">
+<h2 id="total">0</h2>
+<p>Total</p>
+</div>
+
+<div class="card">
+<h2 id="paid">0</h2>
+<p>Paid</p>
+</div>
+
+<div class="card">
+<h2 id="unpaid">0</h2>
+<p>Unpaid</p>
+</div>
+
+<div class="card">
+<h2 id="revenue">0</h2>
+<p>Revenue</p>
+</div>
+
+</div>
+
+<canvas id="chart" height="120"></canvas>
+
+</div>
+
+<!-- CUSTOMERS -->
+<div class="page" id="customers">
+
+<h2>👥 Customers</h2>
+
+<form onsubmit="add(event)">
+
+<input id="name" placeholder="Name">
+<input id="address" placeholder="Address">
+<input id="bill" placeholder="Bill">
+
+<select id="status">
+<option>Paid</option>
+<option>Unpaid</option>
+</select>
+
+<button>Add Customer</button>
+
+</form>
+
+<input onkeyup="search(this.value)" placeholder="Search">
+
+<table>
+<tbody id="table"></tbody>
+</table>
+
+</div>
+
+<!-- BILLING -->
+<div class="page" id="billing">
+
+<h2>💰 Billing System</h2>
+<p>Auto billing engine ready (demo)</p>
+
+</div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* DATABASE */
+let db = JSON.parse(localStorage.getItem("v7")) || [];
+
+/* LOGIN */
+function login(){
+if(user.value=="admin" && pass.value=="1234"){
+login.style.display="none";
+sidebar.style.display="flex";
+main.style.display="block";
+toastMsg("Login Success");
+update();
+draw();
+}
+}
+
+/* LOGOUT */
+function logout(){location.reload();}
+
+/* TOAST */
+function toastMsg(msg){
+toast.innerText=msg;
+toast.style.display="block";
+setTimeout(()=>toast.style.display="none",2000);
+}
+
+/* PAGE */
+function show(p){
+document.querySelectorAll(".page").forEach(e=>e.classList.remove("active"));
+document.getElementById(p).classList.add("active");
+}
+
+/* THEME */
+function toggleTheme(){
+document.body.classList.toggle("light");
+}
+
+/* ADD */
+function add(e){
+e.preventDefault();
+
+db.push({
+name:name.value,
+address:address.value,
+bill:Number(bill.value),
+status:status.value,
+date:new Date().toLocaleDateString()
+});
+
+save();
+toastMsg("Customer Added");
+}
+
+/* SAVE */
+function save(){
+localStorage.setItem("v7",JSON.stringify(db));
+update();
+draw();
+}
+
+/* DELETE */
+function del(i){
+db.splice(i,1);
+save();
+}
+
+/* EDIT */
+function edit(i){
+let c=db[i];
+
+c.name=prompt("Name",c.name);
+c.address=prompt("Address",c.address);
+c.bill=Number(prompt("Bill",c.bill));
+c.status=prompt("Paid/Unpaid",c.status);
+
+save();
+}
+
+/* SEARCH */
+function search(v){
+let f=db.filter(c=>c.name.toLowerCase().includes(v.toLowerCase()));
+render(f);
+}
+
+/* UPDATE */
+function update(){
+
+render(db);
+
+total.innerText=db.length;
+paid.innerText=db.filter(c=>c.status=="Paid").length;
+unpaid.innerText=db.filter(c=>c.status=="Unpaid").length;
+
+revenue.innerText=db.filter(c=>c.status=="Paid")
+.reduce((a,b)=>a+b.bill,0);
+
+}
+
+/* RENDER */
+function render(arr){
+
+table.innerHTML="";
+
+arr.forEach((c,i)=>{
+
+table.innerHTML+=`
+<tr>
+<td>${c.name}</td>
+<td>${c.address}</td>
+<td>${c.bill}</td>
+<td>${c.status}</td>
+<td>
+<button class="edit" onclick="edit(${i})">✏</button>
+<button class="del" onclick="del(${i})">🗑</button>
+</td>
+</tr>
+`;
+
+});
+
+}
+
+/* CHART */
+function draw(){
+
+let ctx=chart.getContext("2d");
+chart.width=400;
+
+let p=db.filter(c=>c.status=="Paid").length;
+let u=db.filter(c=>c.status=="Unpaid").length;
+
+ctx.clearRect(0,0,400,200);
+
+ctx.fillStyle="#38bdf8";
+ctx.fillRect(50,80,p*20,40);
+
+ctx.fillStyle="red";
+ctx.fillRect(50,140,u*20,40);
+
+}
+
+/* EXPORT */
+function exportData(){
+
+let blob=new Blob([JSON.stringify(db)],{type:"application/json"});
+let a=document.createElement("a");
+
+a.href=URL.createObjectURL(blob);
+a.download="erp_v7_backup.json";
+a.click();
+
+}
+
+update();
+
+</script>
+
+</body>
+</html>

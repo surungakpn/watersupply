@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <section class="navbar-section">
+      <nav class="navbar">
+        <div class="brand-logo">
+          <img src="../Project/2.jpeg" />
+        </div>
+        <div class="navigation-section">
+          <ul class="navigation">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="product.html">Product</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li>
+              <div class="search-section">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input class="search-input" placeholder="Search..." />
+              </div>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </section>
+    <style>
+      /* Navbar Section Start */
+      .brand-logo {
+        display: flex;
+        align-items: center;
+        width: 20%;
+      }
+
+      .brand-logo img {
+        max-width: 100px;
+        width: 100%;
+      }
+
+      .navbar-section {
+        position: sticky;
+        top: 0;
+        z-index: 9;
+        padding: 0;
+      }
+      .navbar-section nav li {
+        list-style: none;
+      }
+
+      nav {
+        padding: 5px 10px;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-around;
+        background-color: aliceblue;
+        width: 100%;
+      }
+
+      .navigation-section {
+        width: 60%;
+      }
+
+      .navigation {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        padding: 10px;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .navigation li a {
+        text-decoration: none;
+        color: rgb(7, 86, 213);
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: 700;
+      }
+
+      .search-section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .search-icon {
+        margin-right: -45px;
+        margin-top: 5px;
+        position: relative;
+        z-index: 9;
+        padding: 0 10px;
+        font-size: 24px;
+      }
+
+      .search-input {
+        font-size: 18px;
+        padding: 8px 15px 8px 50px;
+        border-radius: 25px;
+        max-width: 100px;
+        width: 100%;
+        transition: all 1s ease-in;
+      }
+      .search-input:hover{
+        background-color: blueviolet;
+        max-width: 300px;
+      }
+      /* Navbar Section End */
+    </style>
+
+    <script src="https://kit.fontawesome.com/1a6584b4b9.js" crossorigin="anonymous"></script>
+</html>

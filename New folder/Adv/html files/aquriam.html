@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Aquarium Login</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:
+linear-gradient(
+to bottom,
+#4fc3f7 0%,
+#0288d1 30%,
+#01579b 70%,
+#002b4d 100%);
+}
+
+/* Aquarium */
+
+.aquarium{
+position:fixed;
+width:100%;
+height:100%;
+overflow:hidden;
+}
+
+/* Moving Light Rays */
+
+.light-rays{
+position:absolute;
+width:100%;
+height:100%;
+background:
+repeating-linear-gradient(
+90deg,
+rgba(255,255,255,.08) 0px,
+rgba(255,255,255,.02) 80px,
+transparent 160px
+);
+animation:raysMove 10s linear infinite;
+mix-blend-mode:screen;
+}
+
+@keyframes raysMove{
+from{transform:translateX(0);}
+to{transform:translateX(200px);}
+}
+
+/* Sea Floor */
+
+.seafloor{
+position:absolute;
+bottom:0;
+width:100%;
+height:180px;
+background:
+linear-gradient(
+to top,
+#3e2723,
+#5d4037,
+transparent);
+}
+
+/* Plants */
+
+.plant{
+position:absolute;
+bottom:0;
+width:15px;
+height:200px;
+background:linear-gradient(#4caf50,#1b5e20);
+border-radius:30px;
+transform-origin:bottom;
+animation:sway 4s ease-in-out infinite;
+}
+
+@keyframes sway{
+0%,100%{
+transform:rotate(-5deg);
+}
+50%{
+transform:rotate(5deg);
+}
+}
+
+/* Bubbles */
+
+.bubble{
+position:absolute;
+bottom:-50px;
+border-radius:50%;
+background:rgba(255,255,255,.25);
+box-shadow:0 0 15px rgba(255,255,255,.6);
+animation:bubbleUp linear infinite;
+}
+
+@keyframes bubbleUp{
+0%{
+transform:translateY(0) scale(.3);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh) scale(1);
+opacity:0;
+}
+}
+
+/* Fish */
+
+.fish{
+position:absolute;
+width:220px;
+filter:
+drop-shadow(0 0 15px rgba(255,255,255,.4));
+}
+
+.f1{
+top:12%;
+animation:swim1 25s linear infinite;
+}
+
+.f2{
+top:25%;
+animation:swim2 30s linear infinite;
+}
+
+.f3{
+top:45%;
+animation:swim3 22s linear infinite;
+}
+
+.f4{
+top:65%;
+animation:swim4 28s linear infinite;
+}
+
+.f5{
+top:80%;
+animation:swim5 35s linear infinite;
+}
+
+@keyframes swim1{
+0%{
+left:-300px;
+transform:translateY(0);
+}
+50%{
+transform:translateY(-20px);
+}
+100%{
+left:110%;
+transform:translateY(20px);
+}
+}
+
+@keyframes swim2{
+0%{
+left:110%;
+transform:scaleX(-1) translateY(0);
+}
+50%{
+transform:scaleX(-1) translateY(20px);
+}
+100%{
+left:-350px;
+transform:scaleX(-1) translateY(-20px);
+}
+}
+
+@keyframes swim3{
+0%{
+left:-300px;
+}
+100%{
+left:110%;
+}
+}
+
+@keyframes swim4{
+0%{
+left:110%;
+transform:scaleX(-1);
+}
+100%{
+left:-350px;
+transform:scaleX(-1);
+}
+}
+
+@keyframes swim5{
+0%{
+left:-300px;
+}
+100%{
+left:110%;
+}
+}
+
+/* Login Box */
+
+.login-box{
+position:relative;
+z-index:1000;
+
+width:420px;
+padding:40px;
+
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.25);
+
+border-radius:30px;
+
+box-shadow:
+0 0 30px rgba(255,255,255,.15),
+0 0 100px rgba(0,191,255,.25);
+}
+
+.avatar{
+width:90px;
+height:90px;
+
+border-radius:50%;
+
+background:rgba(255,255,255,.15);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:40px;
+color:white;
+
+margin:auto;
+margin-bottom:15px;
+}
+
+h1{
+color:white;
+text-align:center;
+margin-bottom:10px;
+}
+
+.subtitle{
+text-align:center;
+color:#ddd;
+margin-bottom:25px;
+}
+
+.input-group{
+margin-bottom:15px;
+}
+
+input{
+width:100%;
+padding:15px;
+border:none;
+outline:none;
+border-radius:12px;
+font-size:15px;
+background:rgba(255,255,255,.9);
+}
+
+.options{
+display:flex;
+justify-content:space-between;
+margin-bottom:20px;
+font-size:14px;
+color:white;
+}
+
+.options a{
+color:white;
+text-decoration:none;
+}
+
+button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+
+background:
+linear-gradient(
+45deg,
+#00bfff,
+#2979ff);
+
+color:white;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+
+transition:.4s;
+}
+
+button:hover{
+transform:translateY(-3px);
+box-shadow:
+0 10px 30px rgba(0,191,255,.6);
+}
+
+.signup{
+text-align:center;
+margin-top:20px;
+color:white;
+}
+
+.signup a{
+color:#00e5ff;
+text-decoration:none;
+}
+
+/* Water Overlay */
+
+.water{
+position:absolute;
+width:100%;
+height:100%;
+background:
+radial-gradient(
+circle at 50% 0%,
+rgba(255,255,255,.12),
+transparent 50%);
+animation:waterMove 8s ease-in-out infinite;
+pointer-events:none;
+}
+
+@keyframes waterMove{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(10px);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="aquarium">
+
+<div class="light-rays"></div>
+<div class="water"></div>
+
+<!-- Fish -->
+
+<img src="fish1.png" class="fish f1">
+<img src="fish2.png" class="fish f2">
+<img src="fish3.png" class="fish f3">
+<img src="fish4.png" class="fish f4">
+<img src="fish5.png" class="fish f5">
+
+<!-- Plants -->
+
+<div class="plant" style="left:5%"></div>
+<div class="plant" style="left:12%"></div>
+<div class="plant" style="left:25%"></div>
+<div class="plant" style="left:40%"></div>
+<div class="plant" style="left:65%"></div>
+<div class="plant" style="left:80%"></div>
+<div class="plant" style="left:92%"></div>
+
+<!-- Bubbles -->
+
+<div class="bubble" style="left:10%;width:20px;height:20px;animation-duration:8s"></div>
+<div class="bubble" style="left:25%;width:15px;height:15px;animation-duration:7s"></div>
+<div class="bubble" style="left:40%;width:30px;height:30px;animation-duration:12s"></div>
+<div class="bubble" style="left:55%;width:18px;height:18px;animation-duration:9s"></div>
+<div class="bubble" style="left:70%;width:25px;height:25px;animation-duration:10s"></div>
+<div class="bubble" style="left:85%;width:20px;height:20px;animation-duration:11s"></div>
+
+<div class="seafloor"></div>
+
+</div>
+
+<!-- Login Form -->
+
+<div class="login-box">
+
+<div class="avatar">👤</div>
+
+<h1>Welcome Back</h1>
+
+<p class="subtitle">
+Login to your aquarium account
+</p>
+
+<div class="input-group">
+<input type="text" placeholder="Username">
+</div>
+
+<div class="input-group">
+<input type="password" placeholder="Password">
+</div>
+
+<div class="options">
+<label>
+<input type="checkbox">
+ Remember Me
+</label>
+
+<a href="#">Forgot Password?</a>
+</div>
+
+<button>LOGIN</button>
+
+<div class="signup">
+Don't have an account?
+<a href="#">Sign Up</a>
+</div>
+
+</div>
+
+</body>
+</html>

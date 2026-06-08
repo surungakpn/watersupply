@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Modern Water Dashboard</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    overflow-x:hidden;
+}
+
+.container{
+    width:92%;
+    max-width:1400px;
+    margin:auto;
+}
+
+/* NAVBAR */
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:25px 0;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#38bdf8;
+}
+
+.menu{
+    display:flex;
+    gap:25px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+    font-size:17px;
+}
+
+.menu a:hover{
+    color:#38bdf8;
+}
+
+/* HERO */
+
+.hero{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+    min-height:75vh;
+}
+
+.hero h1{
+    font-size:60px;
+    line-height:1.2;
+    margin-bottom:20px;
+}
+
+.hero span{
+    color:#38bdf8;
+}
+
+.hero p{
+    color:#cbd5e1;
+    line-height:1.8;
+    margin-bottom:30px;
+    font-size:18px;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 28px;
+    background:#38bdf8;
+    color:white;
+    text-decoration:none;
+    border-radius:12px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+    background:#0ea5e9;
+}
+
+/* CARDS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    padding:30px;
+    border-radius:22px;
+    transition:0.3s;
+    cursor:pointer;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h2{
+    font-size:50px;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#cbd5e1;
+    font-size:18px;
+}
+
+.total{
+    color:#38bdf8;
+}
+
+.paid{
+    color:#22c55e;
+}
+
+.unpaid{
+    color:#ef4444;
+}
+
+/* GRAPH */
+
+.graph-box{
+    margin-top:60px;
+    background:rgba(255,255,255,0.05);
+    border-radius:25px;
+    padding:40px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.graph-title{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:35px;
+    color:#38bdf8;
+}
+
+.bar-container{
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    gap:100px;
+    height:320px;
+}
+
+.bar{
+    width:140px;
+    border-radius:25px 25px 0 0;
+    position:relative;
+    animation:grow 2s ease;
+}
+
+.paid-bar{
+    height:50%;
+    background:linear-gradient(to top,#16a34a,#4ade80);
+}
+
+.unpaid-bar{
+    height:50%;
+    background:linear-gradient(to top,#dc2626,#f87171);
+}
+
+@keyframes grow{
+    from{
+        height:0;
+    }
+}
+
+.bar span{
+    position:absolute;
+    top:-45px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:28px;
+    font-weight:bold;
+}
+
+.label{
+    text-align:center;
+    margin-top:15px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+/* CUSTOMER SECTION */
+
+.customer-section{
+    margin-top:80px;
+    display:none;
+}
+
+.customer-section.active{
+    display:block;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:35px;
+    font-size:38px;
+}
+
+.total-title{
+    color:#38bdf8;
+}
+
+.paid-title{
+    color:#22c55e;
+}
+
+.unpaid-title{
+    color:#ef4444;
+}
+
+.customer-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+/* CUSTOMER CARD */
+
+.customer-card{
+    position:relative;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:18px;
+    padding:20px;
+    transition:0.3s;
+}
+
+.customer-card:hover{
+    transform:translateY(-5px);
+    background:#1e293b;
+}
+
+.customer-card h3{
+    margin-bottom:12px;
+    color:#38bdf8;
+}
+
+.customer-card p{
+    margin-bottom:10px;
+    color:#cbd5e1;
+}
+
+/* EDIT BUTTON */
+
+.edit-btn{
+    position:absolute;
+    top:15px;
+    right:15px;
+    background:#38bdf8;
+    border:none;
+    color:white;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:18px;
+    transition:0.3s;
+}
+
+.edit-btn:hover{
+    transform:scale(1.1);
+    background:#0ea5e9;
+}
+
+/* EDITABLE */
+
+.editable{
+    outline:none;
+}
+
+.edit-mode .editable{
+    border-bottom:1px dashed #38bdf8;
+    padding:2px 4px;
+}
+
+.status-paid{
+    color:#22c55e;
+    font-weight:bold;
+}
+
+.status-unpaid{
+    color:#ef4444;
+    font-weight:bold;
+}
+
+footer{
+    margin-top:80px;
+    text-align:center;
+    padding:30px;
+    color:#94a3b8;
+    border-top:1px solid rgba(255,255,255,0.08);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.hero{
+    grid-template-columns:1fr;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:42px;
+}
+
+.bar-container{
+    gap:35px;
+}
+
+.bar{
+    width:90px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">
+💧 Water Dashboard
+</div>
+
+<div class="menu">
+
+<a href="#">Home</a>
+
+<a href="#" onclick="showSection('totalCustomers')">
+Customers
+</a>
+
+<a href="#" onclick="showSection('paidCustomers')">
+Paid
+</a>
+
+<a href="#" onclick="showSection('unpaidCustomers')">
+Unpaid
+</a>
+
+</div>
+
+</nav>
+<input type="file">
+<button type="upload">Upload</button>
+<input type="lens">
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div>
+
+<h1>
+Modern <span>Customer Payment</span> Dashboard
+</h1>
+
+<p>
+Beautiful modern dashboard with editable customer records,
+payment analytics and graph system.
+</p>
+
+<a href="#" class="btn">
+View Dashboard
+</a>
+
+</div>
+
+<!-- STATS -->
+
+<div class="stats">
+
+<div class="card" onclick="showSection('totalCustomers')">
+
+<h2 class="total">
+100
+</h2>
+
+<p>
+Total Customers
+</p>
+
+</div>
+
+<div class="card" onclick="showSection('paidCustomers')">
+
+<h2 class="paid">
+50
+</h2>
+
+<p>
+Paid Customers
+</p>
+
+</div>
+
+<div class="card" onclick="showSection('unpaidCustomers')">
+
+<h2 class="unpaid">
+50
+</h2>
+
+<p>
+Unpaid Customers
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- GRAPH -->
+
+<section class="graph-box">
+
+<h1 class="graph-title">
+Customer Payment Graph
+</h1>
+
+<div class="bar-container">
+
+<div>
+
+<div class="bar paid-bar">
+<span>50%</span>
+</div>
+
+<div class="label">
+Paid
+</div>
+
+</div>
+
+<div>
+
+<div class="bar unpaid-bar">
+<span>50%</span>
+</div>
+
+<div class="label">
+Unpaid
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TOTAL CUSTOMERS -->
+
+<section class="customer-section" id="totalCustomers">
+
+<h1 class="section-title total-title">
+📋 Total Customers
+</h1>
+
+<div class="customer-grid" id="totalList"></div>
+
+</section>
+
+<!-- PAID CUSTOMERS -->
+
+<section class="customer-section" id="paidCustomers">
+
+<h1 class="section-title paid-title">
+✅ Paid Customers
+</h1>
+
+<div class="customer-grid" id="paidList"></div>
+
+</section>
+
+<!-- UNPAID CUSTOMERS -->
+
+<section class="customer-section" id="unpaidCustomers">
+
+<h1 class="section-title unpaid-title">
+❌ Unpaid Customers
+</h1>
+
+<div class="customer-grid" id="unpaidList"></div>
+
+</section>
+
+</div>
+
+<footer>
+© 2026 Modern Water Dashboard
+</footer>
+
+<script>
+
+/* CUSTOMER DATA */
+
+const customers = [];
+
+for(let i=1; i<=100; i++){
+
+customers.push({
+
+name:`Customer ${i}`,
+address:`Damak Ward ${i}, Jhapa`,
+phone:`980000${100+i}`,
+status: i <= 50 ? "Paid" : "Unpaid"
+
+});
+
+}
+
+/* SHOW SECTION */
+
+function showSection(sectionId){
+
+document.querySelectorAll(".customer-section")
+.forEach(section=>{
+
+section.classList.remove("active");
+
+});
+
+document.getElementById(sectionId)
+.classList.add("active");
+
+document.getElementById(sectionId)
+.scrollIntoView({
+
+behavior:"smooth"
+
+});
+
+}
+
+/* CREATE CUSTOMER CARD */
+
+function createCustomerCard(customer,index){
+
+return `
+
+<div class="customer-card">
+
+<button class="edit-btn" onclick="toggleEdit(this)">
+✏️
+</button>
+
+<h3 class="editable">
+${index+1}. ${customer.name}
+</h3>
+
+<p>
+<b>📍 Address:</b>
+
+<span class="editable">
+${customer.address}
+</span>
+</p>
+
+<p>
+<b>📞 Phone:</b>
+
+<span class="editable">
+${customer.phone}
+</span>
+</p>
+
+<p>
+<b>Status:</b>
+
+<span class="editable ${
+customer.status === "Paid"
+? "status-paid"
+: "status-unpaid"
+}">
+${customer.status}
+</span>
+
+</p>
+
+</div>
+
+`;
+
+}
+
+/* TOTAL LIST */
+
+const totalList = document.getElementById("totalList");
+
+customers.forEach((customer,index)=>{
+
+totalList.innerHTML += createCustomerCard(customer,index);
+
+});
+
+/* PAID LIST */
+
+const paidList = document.getElementById("paidList");
+
+customers
+.filter(customer=>customer.status==="Paid")
+.forEach((customer,index)=>{
+
+paidList.innerHTML += createCustomerCard(customer,index);
+
+});
+
+/* UNPAID LIST */
+
+const unpaidList = document.getElementById("unpaidList");
+
+customers
+.filter(customer=>customer.status==="Unpaid")
+.forEach((customer,index)=>{
+
+unpaidList.innerHTML += createCustomerCard(customer,index);
+
+});
+
+/* EDIT FUNCTION */
+
+function toggleEdit(button){
+
+const card = button.parentElement;
+
+const editables = card.querySelectorAll(".editable");
+
+card.classList.toggle("edit-mode");
+
+editables.forEach(item=>{
+
+if(item.getAttribute("contenteditable") === "true"){
+
+item.setAttribute("contenteditable","false");
+
+button.innerHTML = "✏️";
+
+}else{
+
+item.setAttribute("contenteditable","true");
+
+button.innerHTML = "💾";
+
+}
+
+});
+
+}
+
+/* COUNTER ANIMATION */
+
+const counters = document.querySelectorAll(".card h2");
+
+counters.forEach(counter=>{
+
+const target = +counter.innerText;
+
+counter.innerText = "0";
+
+let count = 0;
+
+function updateCounter(){
+
+const increment = target / 50;
+
+if(count < target){
+
+count += increment;
+
+counter.innerText = Math.ceil(count);
+
+setTimeout(updateCounter,20);
+
+}else{
+
+counter.innerText = target;
+
+}
+
+}
+
+updateCounter();
+
+});
+
+</script>
+
+</body>
+</html>

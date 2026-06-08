@@ -1,0 +1,51 @@
+Responsive card layout using flexbox:
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Responsive</title>
+  </head>
+  <body>
+    <style>
+      .flex-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+      .card {
+        color: blue;
+        border: 1px solid black;
+        width: 200px;
+        padding: 20px;
+        font-size: 12px;
+        flex: 1 1 calc(25% - 60px);
+      }
+
+      @media (max-width: 991px) {
+        .card {
+          flex: 1 1 calc(50% - 60px);
+        }
+      }
+
+      @media (max-width: 767px) {
+        .card {
+          flex: 1 1 calc(100% - 20px);
+        }
+      }
+    </style>
+
+    <div class="flex-container">
+      <div class="card">Card 1</div>
+      <div class="card">Card 2</div>
+      <div class="card">Card 3</div>
+      <div class="card">Card 4</div>
+      <div class="card">Card 5</div>
+      <div class="card">Card 6</div>
+      <div class="card">Card 7</div>
+      <div class="card">Card 8</div>
+    </div>
+  </body>
+</html>

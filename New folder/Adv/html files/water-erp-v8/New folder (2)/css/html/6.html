@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timeline</title>
+
+<style>
+
+body{
+    font-family: Georgia, serif;
+    padding:50px;
+}
+
+/* Heading */
+.hello{
+    font-size:48px;
+    margin-bottom:80px;
+}
+
+.hello::before{
+    content:"";
+    display:inline-block;
+    width:120px;
+    height:4px;
+    background:#4b3b3b;
+    margin-right:10px;
+    vertical-align:middle;
+}
+
+/* Timeline */
+.bullet-points{
+    list-style:none;
+    position:relative;
+    margin-left:40px;
+    padding-left:0;
+}
+
+/* Vertical line */
+.bullet-points::before{
+    content:"";
+    position:absolute;
+    left:10px;   /* circle ko center */
+    top:12px;
+    width:3px;
+    height:225px;
+    background:#4b3b3b;
+}
+
+.bullet-points li{
+    position:relative;
+    padding-left:50px;
+    margin-bottom:35px;
+    font-size:36px;
+    color:#8b7b72;
+}
+
+/* Pink circle */
+.bullet-points li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:8px;
+    width:22px;
+    height:22px;
+    background:#ff5a6a;
+    border-radius:50%;
+    z-index:1;
+}
+
+</style>
+</head>
+<body>
+
+<h1 class="hello">Hello World</h1>
+
+<ul class="bullet-points">
+    <li>Item 1</li>
+    <li>Item 2</li>
+    <li>Item 3</li>
+</ul>
+
+</body>
+</html>

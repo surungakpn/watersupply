@@ -1,0 +1,89 @@
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar-section{
+    width: 100%;
+    background-color: #0f172a;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 15px 0;
+}
+
+.navbar{
+    width: 90%;
+    margin: auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo */
+.brand-logo img{
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+}
+
+/* Navigation */
+.navigation{
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.navigation li a{
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.navigation li a:hover{
+    color: #38bdf8;
+}
+
+/* Hamburger Menu */
+.menu-toggle{
+    display: none;
+    font-size: 32px;
+    color: white;
+    cursor: pointer;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media(max-width: 768px){
+
+    .menu-toggle{
+        display: block;
+    }
+
+    .navigation{
+        position: absolute;
+        top: 100px;
+        left: 0;
+
+        width: 100%;
+        background-color: #0f172a;
+
+        flex-direction: column;
+        text-align: center;
+
+        padding: 20px 0;
+        gap: 20px;
+
+        display: none;
+    }
+
+    .navigation.active{
+        display: flex;
+    }
+}

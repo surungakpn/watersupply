@@ -1,0 +1,100 @@
+body{
+    margin:0;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:#9fb8f3;
+    color:white;
+}
+
+/* LOGIN */
+.login{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+.box {
+    background: #4d76b8;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+input, select, button{
+    padding:10px;
+    margin:5px;
+    width:250px;
+    border:none;
+    border-radius:8px;
+    display: block;
+}
+
+input, select {
+    background: #151f2c;
+    color: white;
+}
+
+button{
+    background:#aeb2b4;
+    color: #0f172a;
+    font-weight: bold;
+    cursor:pointer;
+    width: 270px;
+}
+button:hover{
+    background-color: red;
+
+}
+/* SIDEBAR */
+.sidebar{
+    width:200px;
+    height:100vh;
+    background:#6781bb;
+    position:fixed;
+    padding:20px;
+}
+
+.sidebar h2 {
+    color: #38bdf8;
+    margin-bottom: 20px;
+}
+
+.sidebar a{
+    display:block;
+    color:rgb(50, 8, 129);
+    margin:15px 0;
+    text-decoration:none;
+    font-size: 20px;
+}
+
+.sidebar a:hover {
+    color: #3b8608;
+}
+
+/* MAIN */
+.main{
+    margin-left:260px;
+    padding:20px;
+}
+
+/* CARDS */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom: 30px;
+}
+
+.card{
+    background:#595e1e;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+}
+
+/* TABLE STYLES */
+table td, table th {
+    padding: 10px;
+    border: 1px solid #625d6e;
+}

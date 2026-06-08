@@ -1,0 +1,54 @@
+Countdown Timer example using Javascript (for loop, dom manipulation):
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <style>
+      .countdown {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 10rem;
+        color: red;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: 700;
+      }
+    </style>
+    <div class="countdown">
+      <span class="time" id="hour">23</span>
+      <span class="separator">:</span>
+      <span class="time" id="minute">59</span>
+      <span class="separator">:</span>
+      <span class="time" id="second">60</span>
+    </div>
+    <script>
+      const hour = document.getElementById("hour");
+      const minute = document.getElementById("minute");
+      const second = document.getElementById("second");
+
+      let delay = 0;
+
+      for (let h = 23; h >= 0; h--) {
+        for (let m = 59; m >= 0; m--) {
+          for (let s = 59; s >= 0; s--) {
+            setTimeout(()=>{
+                hour.textContent = h.toString().padStart(2, "0");
+                minute.textContent = m.toString().padStart(2, "0");
+                second.textContent = s.toString().padStart(2, "0");
+            }, delay);
+
+            delay += 1000;
+          }
+        }
+      }
+    </script>
+  </body>
+</html>

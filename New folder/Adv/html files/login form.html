@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Attributes</title>
+    <style>
+        body {
+            display: flex;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            background-color: #327ae7;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        form {
+            width: 400px;
+            background-color: rgb(173, 156, 248);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #ebf6f7;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #f6f7fc;
+            font-size: 20px;
+        }
+
+        /* [यहाँ class को प्रयोग भयो] */
+        /* .custom-input लेख्दा यो क्लास भएका सबै इनपुट बक्समा यो स्टाइल लागु हुन्छ */
+        .custom-input {
+            width: 100%;
+            height: 40px;
+            border-radius: 28px;
+            border: 2px solid #5311ee;
+            padding: 10px;
+            font-size: 15px;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+
+        .custom-input:focus {
+            border-color: #280a4e;
+            outline: none;
+        }
+
+        /* [यहाँ id को प्रयोग भयो] */
+        /* #login-btn लेख्दा यो ID भएको बटनमा मात्र यो स्टाइल लागु हुन्छ */
+        #login-btn {
+            width: 100%;
+            height: 45px;
+            background-color: #5da3ee;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+        #login-btn:focus {
+            border-color: #ecf3ed;
+            border: 2px solid yellow;
+        }
+
+        #login-btn:hover {
+            background-color: #0056b3;
+            border: 2px solid red;
+            transition: -2s;
+        }
+    </style>
+</head>
+<body>
+
+    <form>
+        <h1>Login Here</h1>
+
+        <!-- label मा भएको 'for' र input मा भएको 'id' एउटै हुनुपर्छ, जसले गर्दा label मा क्लिक गर्दा इनपुट बक्स आफैं सेलेक्ट हुन्छ -->
+        <label for="userIdInput">User ID:</label>
+        
+        <input 
+            type="text" 
+            class="custom-input" 
+            id="userIdInput" 
+            name="user_id" 
+            placeholder="write your id" 
+            required
+        >
+        <!-- 
+            - class="custom-input": CSS मा एउटै डिजाइन दुवै इनपुट बक्सलाई दिन ग्रुप बनाएको।
+            - id="userIdInput": यो इनपुट बक्सको आफ्नै छुट्टै र एउटा मात्र नाम (Unique ID)।
+            - name="user_id": फर्म सबमिट हुँदा सर्भर/डाटाबेसले यो बक्सको डाटा चिन्नको लागि।
+            - required: यो बक्स खाली छोड्न मिल्दैन, भर्नै पर्छ भनेर नियम लगाएको।
+        -->
+
+        <label for="passwordInput">Password:</label>
+        
+        <input 
+            type="password" 
+            class="custom-input" 
+            id="passwordInput" 
+            name="user_password" 
+            placeholder="write your Password" 
+            required
+        >
+        <!-- 
+            - यहाँ पनि class="custom-input" नै छ, त्यसैले यसले माथिको जस्तै सेम डिजाइन पाउँछ।
+            - तर id="passwordInput" र name="user_password" भने माथिको भन्दा फरक छ, किनकि यिनीहरू Unique हुनुपर्छ।
+        -->
+
+        <button type="submit" id="login-btn">Login</button>
+        <!-- 
+            - id="login-btn": यो बटनलाई मात्र विशेष डिजाइन दिनको लागि छुट्टै ID दिएको।
+        -->
+    </form>
+
+</body>
+</html>

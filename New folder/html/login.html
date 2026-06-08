@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Login</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#00c6ff,#0072ff);
+    overflow:hidden;
+}
+
+body::before{
+    content:"";
+    position:absolute;
+    width:300px;
+    height:300px;
+    background:rgba(255,255,255,.15);
+    border-radius:50%;
+    top:-100px;
+    left:-100px;
+}
+
+body::after{
+    content:"";
+    position:absolute;
+    width:350px;
+    height:350px;
+    background:rgba(255,255,255,.1);
+    border-radius:50%;
+    bottom:-120px;
+    right:-120px;
+}
+
+.login-box{
+    width:380px;
+    padding:35px;
+    background:rgba(255,255,255,.15);
+    border-radius:20px;
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,.2);
+    box-shadow:0 8px 32px rgba(0,0,0,.2);
+    color:white;
+}
+
+.login-box h2{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.input-box{
+    margin-bottom:15px;
+}
+
+.input-box input{
+    width:100%;
+    padding:12px;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    background:rgba(255,255,255,.2);
+    color:white;
+}
+
+.input-box input::placeholder{
+    color:#eee;
+}
+
+.options{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+    font-size:14px;
+}
+
+.options label{
+    cursor:pointer;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:white;
+    color:#0072ff;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    transform:scale(1.02);
+}
+
+.error{
+    color:#ffb3b3;
+    text-align:center;
+    margin-top:10px;
+}
+
+.success{
+    color:#b8ffb8;
+    text-align:center;
+    margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+<div class="login-box">
+
+<h2>🔐 Login</h2>
+
+<div class="input-box">
+<input type="text" id="username" placeholder="Username">
+</div>
+
+<div class="input-box">
+<input type="password" id="password" placeholder="Password">
+</div>
+
+<div class="options">
+
+<label>
+<input type="checkbox" id="remember">
+ Remember Me
+</label>
+
+<label>
+<input type="checkbox" id="showPass">
+ Show Password
+</label>
+
+</div>
+
+<button onclick="login()">Login</button>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+
+// Already logged in?
+if(sessionStorage.getItem("loggedIn")){
+    window.location.href="index.html";
+}
+
+// Remember Username
+window.onload=function(){
+    let savedUser=localStorage.getItem("savedUser");
+
+    if(savedUser){
+        document.getElementById("username").value=savedUser;
+        document.getElementById("remember").checked=true;
+    }
+}
+
+// Show Password
+document.getElementById("showPass").addEventListener("change",function(){
+
+let pass=document.getElementById("password");
+
+pass.type=this.checked ? "text" : "password";
+
+});
+
+// Login Function
+function login(){
+
+let username=document.getElementById("username").value;
+let password=document.getElementById("password").value;
+let remember=document.getElementById("remember").checked;
+let msg=document.getElementById("message");
+
+// Demo Login
+if(username==="admin" && password==="1234"){
+
+sessionStorage.setItem("loggedIn","true");
+
+if(remember){
+    localStorage.setItem("savedUser",username);
+}else{
+    localStorage.removeItem("savedUser");
+}
+
+msg.className="success";
+msg.innerText="Login Successful...";
+
+setTimeout(()=>{
+    window.location.href="index.html";
+},1000);
+
+}
+else{
+
+msg.className="error";
+msg.innerText="Invalid Username or Password";
+
+}
+
+}
+</script>
+
+</body>
+</html>

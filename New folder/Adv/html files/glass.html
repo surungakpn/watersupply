@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>आकर्षक एनिमेटेड लगइन पेज</title>
+    <!-- Font Awesome Icons को लागि लिंक -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts बाट नेपाली र अंग्रेजी फन्टहरू -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* ब्याकग्राउन्डमा समुन्द्र मुनिको आकर्षक फोटो */
+            background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1920&auto=format&fit=crop') no-repeat center center/cover;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ब्याकग्राउन्ड ओभरले */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(2, 48, 71, 0.6), rgba(33, 158, 188, 0.4));
+            z-index: 1;
+        }
+
+        /* मेन GLASS लगइन बक्स (Glassmorphism Box) */
+        .login-container {
+            position: relative;
+            z-index: 2;
+            width: 420px;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            text-align: center;
+            color: #ffffff;
+        }
+
+        /* EN/NP Language Switcher (राइट टपमा) */
+        .lang-switcher {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            display: flex;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 4px 8px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 10;
+        }
+
+        .lang-btn {
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 12px;
+            transition: 0.3s;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .lang-btn.active {
+            background: #ffffff;
+            color: #0066ff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* --- रोटेटिङ बोर्डर इफेक्ट भएको अवतार सेक्सन --- */
+        .avatar-wrapper {
+            position: relative;
+            width: 90px;
+            height: 90px;
+            margin: 10px auto 20px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            overflow: hidden;
+            padding: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+        }
+
+        .avatar-wrapper::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: conic-gradient(transparent, #00d2ff, #0066ff, transparent 60%);
+            border-radius: 50%;
+            animation: none;
+        }
+
+        .avatar-wrapper:hover::before {
+            animation: rotateBorder 2s linear infinite;
+        }
+
+        .avatar-box {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 32, 67, 0.8);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.3s;
+        }
+
+        .avatar-wrapper:hover .avatar-box {
+            background: rgba(15, 32, 67, 0.6);
+        }
+
+        .avatar-box i {
+            font-size: 38px;
+            color: #ffffff;
+            transition: 0.3s;
+        }
+        
+        .avatar-wrapper:hover .avatar-box i {
+            transform: scale(1.1);
+        }
+
+        @keyframes rotateBorder {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* हेडलाईन र टेक्स्ट */
+        h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 35px;
+        }
+
+        /* ======================================================= */
+        /* केवल इनपुट र आकर्षक स्लो (Slow) फ्लोटिङ लेबल एनिमेसन सुधारहरू */
+        /* ======================================================= */
+        .input-group {
+            position: relative;
+            margin-bottom: 25px; /* लेबल माथि बस्न थोरै स्पेस बढाएको */
+            width: 100%;
+        }
+
+        .input-group i:not(.toggle-password) {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 18px;
+            z-index: 3;
+            pointer-events: none;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 18px 15px 18px 45px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            outline: none;
+            color: #ffffff;
+            font-size: 15px;
+            transition: 0.4s ease;
+        }
+
+        .input-group input:focus {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: #00d2ff;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);
+        }
+
+        /* सुरुवाती अवस्थामा लेबलको डिजाइन (बिचमा बस्ने) */
+        .input-group label {
+            position: absolute;
+            left: 45px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 15px;
+            pointer-events: none;
+            /* यहाँ 0.8s (सेकेन्ड) राखेर एनिमेसनलाई निकै स्लो र स्मुथ बनाइएको छ */
+            transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+            z-index: 2;
+            padding: 0 4px;
+        }
+
+        /* इनपुटमा क्लिक गर्दा वा डाटा हुँदा लेबल बिस्तारै र आकर्षक तरिकाले माथि जाने */
+        .input-group input:focus ~ label,
+        .input-group input:valid ~ label {
+            top: -2px;
+            left: 15px;
+            font-size: 12px;
+            color: #00d2ff;
+            font-weight: 600;
+            background: rgba(13, 35, 69, 0.9); /* ग्लास ब्याकग्राउन्डमा स्पष्ट देखिने रङ्ग */
+            border-radius: 4px;
+            padding: 2px 8px;
+        }
+
+        /* आँखाको आइकन */
+        .input-group .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            z-index: 4;
+        }
+        /* ======================================================= */
+
+        /* रिमेम्बर मी र पासवर्ड बिर्सनुभयो सेक्सन */
+        .options-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            margin-bottom: 30px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .remember-me input {
+            accent-color: #00a8ff;
+            cursor: pointer;
+            width: 16px;
+            height: 16px;
+        }
+
+        .forgot-password {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+            color: #ffffff;
+        }
+
+        /* आकर्षक लगइन बटन */
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #00d2ff 0%, #0066ff 100%);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 102, 255, 0.4);
+            transition: 0.3s;
+            margin-bottom: 25px;
+        }
+
+        .login-btn:hover {
+            background: linear-gradient(135deg, #00e5ff 0%, #0055ff 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 102, 255, 0.6);
+        }
+
+        /* नयाँ अकाउन्ट लिङ्क */
+        .signup-text {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .signup-text a {
+            color: #00d2ff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .signup-text a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <!-- दायाँ कुनामा भाषा बदल्ने बटन (EN / NP) -->
+        <div class="lang-switcher">
+            <span class="lang-btn" id="btn-en" onclick="changeLanguage('en')">EN</span>
+            <span class="lang-btn active" id="btn-np" onclick="changeLanguage('np')">NP</span>
+        </div>
+
+        <!-- रोटेटिङ इफेक्ट भएको प्रोफाइल आइकन -->
+        <div class="avatar-wrapper">
+            <div class="avatar-box">
+                <i class="fa-regular fa-user"></i>
+            </div>
+        </div>
+
+        <!-- लगइन फर्मको टेक्स्टहरू -->
+        <h2 id="text-title">हार्दिक स्वागत छ</h2>
+        <p class="subtitle" id="text-subtitle">आफ्नो खातामा लगइन गर्नुहोस्</p>
+
+        <form action="#" onsubmit="event.preventDefault();">
+            <!-- प्रयोगकर्ता नाम फिल्ड (Floating Label युक्त) -->
+            <div class="input-group">
+                <i class="fa-regular fa-user"></i>
+                <input type="text" id="input-username" required>
+                <label id="lbl-username">प्रयोगकर्ता नाम</label>
+            </div>
+
+            <!-- पासवर्ड फिल्ड (Floating Label युक्त) -->
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="passwordField" required>
+                <label id="lbl-password">पासवर्ड</label>
+                <i class="fa-regular fa-eye-slash toggle-password" onclick="togglePassword()"></i>
+            </div>
+
+            <!-- थप अप्सनहरू -->
+            <div class="options-row">
+                <label class="remember-me" id="text-remember">
+                    <input type="checkbox"> मलाई याद राख्नुहोस्
+                </label>
+                <a href="#" class="forgot-password" id="text-forgot">पासवर्ड बिर्सनुभयो?</a>
+            </div>
+
+            <!-- लगइन बटन -->
+            <button type="submit" class="login-btn" id="text-submit-btn">लगइन</button>
+
+            <!-- नयाँ अकाउन्ट खोल्ने लिङ्क -->
+            <p class="signup-text" id="text-signup-prompt">खाता छैन? <a href="#" id="text-signup-link">दर्ता गर्नुहोस्</a></p>
+        </form>
+    </div>
+
+    <script>
+        // भाषा डेटा (English र Nepali शब्दहरू)
+        const translations = {
+            en: {
+                title: "Welcome Back",
+                subtitle: "Login to your account",
+                usernameLabel: "Username",
+                passwordLabel: "Password",
+                rememberMe: "Remember me",
+                forgotPassword: "Forgot Password?",
+                loginBtn: "Login",
+                signupPrompt: "Don't have an account? ",
+                signupLink: "Sign up"
+            },
+            np: {
+                title: "हार्दिक स्वागत छ",
+                subtitle: "आफ्नो खातामा लगइन गर्नुहोस्",
+                usernameLabel: "प्रयोगकर्ता नाम",
+                passwordLabel: "पासवर्ड",
+                rememberMe: "मलाई याद राख्नुहोस्",
+                forgotPassword: "पासवर्ड बिर्सनुभयो?",
+                loginBtn: "लगइन",
+                signupPrompt: "खाता छैन? ",
+                signupLink: "दर्ता गर्नुहोस्"
+            }
+        };
+
+        // भाषा परिवर्तन गर्ने मुख्य फङ्सन (Label Text परिवर्तन हुने गरी मिलाइएको)
+        function changeLanguage(lang) {
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`btn-${lang}`).classList.add('active');
+
+            document.getElementById('text-title').innerText = translations[lang].title;
+            document.getElementById('text-subtitle').innerText = translations[lang].subtitle;
+            document.getElementById('text-forgot').innerText = translations[lang].forgotPassword;
+            document.getElementById('text-submit-btn').innerText = translations[lang].loginBtn;
+            
+            // Placeholder को सट्टा Label को Text बद्लिन्छ ताकि एनिमेसन नबिग्रियोस्
+            document.getElementById('lbl-username').innerText = translations[lang].usernameLabel;
+            document.getElementById('lbl-password').innerText = translations[lang].passwordLabel;
+
+            document.getElementById('text-remember').innerHTML = `<input type="checkbox"> ${translations[lang].rememberMe}`;
+            document.getElementById('text-signup-prompt').innerHTML = `${translations[lang].signupPrompt} <a href="#" id="text-signup-link">${translations[lang].signupLink}</a>`;
+        }
+
+        // पासवर्ड देखाउने/लुकाउने फङ्सन
+        function togglePassword() {
+            const passwordField = document.getElementById('passwordField');
+            const toggleIcon = document.querySelector('.toggle-password');
+            
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            } else {
+                passwordField.type = 'password';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            }
+        }
+    </script>
+</body>
+</html>

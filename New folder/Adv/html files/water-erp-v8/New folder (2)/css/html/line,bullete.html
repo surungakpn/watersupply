@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <style>
+      li {
+        list-style: none;
+        margin: 15px 0;
+        position: relative;
+        height: 50px;
+      }
+
+      li::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border: 1px solid red;
+        display: inline-block;
+        background-color: red;
+        border-radius: 50%;
+      }
+
+      li .line-before::before {
+        content: "";
+        width: 1px;
+        height: 55px;
+        position: absolute;
+        left: 5px;
+        top: 14px;
+        border: 1px solid black;
+        background-color: black;
+      }
+
+      .content {
+        margin-left: 15px;
+        position: absolute;
+        top: 50%
+      }
+    </style>
+
+    <ul>
+      <li>
+        <span class="line-before"></span>
+        <span class="content">Item 1</span>
+      </li>
+      <li>
+        <span class="line-before"></span>
+        <span class="content">Item 2</span>
+      </li>
+      <li>
+        <span class="line-before"></span>
+        <span class="content">Item 3</span>
+      </li>
+      <li>
+        <span class="line-before"></span>
+        <span class="content">Item 3</span>
+      </li>
+    </ul>
+  </body>
+</html>

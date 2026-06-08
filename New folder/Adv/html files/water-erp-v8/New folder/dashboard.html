@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <!-- Logo ma click garda 1st Page (index.html) ma pugne -->
+        <a href="index.html" class="sidebar-logo">💧 ERP FINAL</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="customers.html">Customers</a>
+        <a href="billing.html">Billing</a>
+    </div>
+
+    <div class="main">
+        <h1>📊 Dashboard (Click Cards to Filter/Calculate)</h1>
+
+        <div class="cards">
+            <!-- Click function haru thapeko -->
+            <div class="card" onclick="filterBy('all')">
+                <h2 id="total">0</h2>
+                <p>Total Customers</p>
+            </div>
+            <div class="card" onclick="filterBy('Paid')">
+                <h2 id="paid">0</h2>
+                <p>Paid</p>
+            </div>
+            <div class="card" onclick="filterBy('Unpaid')">
+                <h2 id="unpaid">0</h2>
+                <p>Unpaid</p>
+            </div>
+            <div class="card" onclick="calculateRevenue()">
+                <h2 id="revenue">0</h2>
+                <p>Revenue (Profit/Loss)</p>
+            </div>
+        </div>
+
+        <!-- Profit ra Loss calculation dekhaune biseis thau -->
+        <div id="calculationDisplay" class="profit-popup"></div>
+
+        <h3 id="listTitle" style="margin-top: 30px;">All Customers List</h3>
+        <table border="1" style="width:100%; text-align:left; border-collapse: collapse;">
+            <thead>
+                <tr style="background:#1e293b;">
+                    <th style="padding:10px;">Name</th>
+                    <th style="padding:10px;">Address</th>
+                    <th style="padding:10px;">Bill</th>
+                    <th style="padding:10px;">Status</th>
+                </tr>
+            </thead>
+            <tbody id="dashboardTable"></tbody>
+        </table>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

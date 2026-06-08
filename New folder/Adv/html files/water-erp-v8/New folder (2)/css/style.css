@@ -1,0 +1,64 @@
+body{
+margin:0;
+font-family:Segoe UI;
+background:#0f172a;
+color:white;
+}
+
+/* LOGIN */
+.login{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+input,select,button{
+padding:10px;
+margin:5px;
+width:250px;
+border:none;
+border-radius:8px;
+}
+
+button{
+background:#38bdf8;
+cursor:pointer;
+}
+
+/* SIDEBAR */
+.sidebar{
+width:200px;
+height:100vh;
+background:#111827;
+position:fixed;
+padding:20px;
+}
+
+.sidebar a{
+display:block;
+color:white;
+margin:10px 0;
+text-decoration:none;
+}
+
+/* MAIN */
+.main{
+margin-left:220px;
+padding:20px;
+}
+
+/* CARDS */
+.cards{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+text-align:center;
+}

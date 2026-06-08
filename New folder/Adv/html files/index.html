@@ -1,0 +1,216 @@
+Multiple breakpoints implementation for various screen size:
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Responsive</title>
+  </head>
+  <body>
+    <style>
+      .flex-container {
+        display: flex;
+        justify-content: center;
+        align-items: start;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .card {
+        color: blue;
+        border: 1px solid black;
+        padding: 15px;
+        width: 100%;
+        font-size: 12px;
+        flex: 1 0 calc(100%- 20px);
+        border-radius: 15px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card:hover .card-overlay {
+        transform: translateY(0);
+      }
+
+      .card-tag {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background-color: rgb(253, 77, 54);
+        color: white;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 15px;
+        font-weight: bold;
+      }
+
+      .card-img {
+        max-width: 100%;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1/1;
+        object-fit: cover;
+      }
+
+      .card-title {
+        font-size: 18px;
+        margin: 10px 0;
+        color: rgb(253, 77, 54);
+      }
+
+      .card-content {
+        font-size: 14px;
+        margin: 10px 0;
+        color: rgba(0, 0, 0, 0.655);
+      }
+
+      .card-overlay {
+        background-color: rgba(0, 0, 0, 0.6);
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: calc(100% - 88px);
+        transform: translateY(150%);
+        transition: all 0.5s ease;
+      }
+
+      .card-button {
+        padding: 10px 20px;
+        font-size: 16px;
+        border-radius: 15px;
+        background-color: rgb(47, 47, 104);
+        color: white;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        transition: all 0.3s ease;
+      }
+
+      .card-button:hover {
+        background-color: rgb(21, 21, 230);
+        color: white;
+        transform: scale(1.1) translate(-50%, -50%);
+      }
+
+      @media (min-width: 767px) {
+        .card {
+          width: calc(50% - 60px);
+          flex: 1 0 calc(50% - 60px);
+        }
+      }
+
+      @media (min-width: 991px) {
+        .card {
+          flex: 1 0 calc(33.33% - 60px);
+        }
+      }
+
+      @media (min-width: 1200px) {
+        .card {
+          flex: 1 0 calc(25% - 60px);
+        }
+      }
+
+      @media (min-width: 1500px) {
+        .card {
+          flex: 1 0 calc(20% - 60px);
+        }
+      }
+    </style>
+
+    <div class="flex-container">
+      <div class="card">
+        <div class="card-body">
+          <div class="card-tag">Rs 100</div>
+          <img
+            class="card-img"
+            src="1.jpg"
+          />
+        </div>
+        <div class="card-overlay">
+          <button class="card-button">View Details</button>
+        </div>
+        <div class="card-content">
+          <h4 class="card-title">MOMO</h4>
+          <p class="card-content">This is the content for Card 1.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div class="card-tag">Rs 100</div>
+
+          <img class="card-img" src="2.jpg" />
+        </div>
+        <div class="card-content">
+          <h4 class="card-title">PIZZA</h4>
+          <p class="card-content">This is the content for Card 2.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div class="card-tag">Rs 100</div>
+          <img class="card-img" src="3.jpg" />
+        </div>
+        <div class="card-content">
+          <h4 class="card-title">SAMOSA</h4>
+          <p class="card-content">This is the content for Card 3.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div class="card-tag">Rs 100</div>
+          <img
+            class="card-img"
+            src="4.jpg"
+          />
+        </div>
+        <div class="card-content">
+          <h4 class="card-title">ROSBARY</h4>
+          <p class="card-content">This is the content for Card 4.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div class="card-tag">Rs 100</div>
+          <img class="card-img" src="5.jpg" />
+        </div>
+        <div class="card-content">
+          <h4 class="card-title">W RUSBARY</h4>
+          <p class="card-content">This is the content for Card 5.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div class="card-tag">Rs 100</div>
+          <img class="card-img" src="6.jpg" />
+        </div>
+        <div class="card-content">
+          <h4 class="card-title">CHATPATE</h4>
+          <p class="card-content">This is the content for Card 6.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div class="card-tag">Rs 100</div>
+          <img class="card-img" src="7.jpg" />
+        </div>
+        <div class="card-content">
+          <h4 class="card-title">Product 7</h4>
+          <p class="card-content">This is the content for Card 7.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div class="card-tag">Rs 100</div>
+          <img class="card-img" src="8.jpg" />
+        </div>
+        <div class="card-content">
+          <h4 class="card-title">Product 8</h4>
+          <p class="card-content">This is the content for Card 8.</p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

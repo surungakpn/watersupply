@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>मिठो खानेकुरा होटल</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: skyblue;
+      font-size: 18px;
+    }
+   header {
+  background: #4a1ea9;
+  color: rgb(94, 188, 50);
+  padding: 20px;
+  text-align: center;
+  position: relative;
+}
+
+header img {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  height: 80px;
+  border-radius: 5px;
+}
+
+.lang-switch {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+.lang-switch button {
+  margin-left: 5px;
+  padding: 5px 10px;
+  font-size: 14px;
+  background: white;
+  color: #4a1ea9;
+  border: 1px solid #4a1ea9;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.lang-switch button:hover {
+  background: #4a1ea9;
+  color: white;
+}
+
+    nav {
+      background: #ce3434;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 20px;
+      align-items: center;
+    }
+    nav a {
+      color: rgb(27, 29, 97);
+      padding: 15px 20px;
+      text-decoration: none;
+      display: inline-block;
+      cursor: pointer;
+    }
+    nav a:hover {
+      background: rgb(95, 97, 200);
+    }
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+    .dropbtn {
+      color: rgb(27, 29, 97);
+      padding: 15px 20px;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #f9f9f9;
+      min-width: 130px;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+      z-index: 1;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .dropdown-content a {
+      color: black;
+      padding: 10px 15px;
+      text-decoration: none;
+      display: block;
+      font-size: 18px;
+    }
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+    .dropdown-content a:hover {
+      background-color: #ce3434;
+      color: white;
+    }
+    .banner {
+      height: 200px;
+      color: rgb(108, 87, 226);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-shadow: 2px 2px 4px #000;
+      background: url('image.jpg') no-repeat center center/cover;
+      position: relative;
+      overflow: hidden;
+    }
+    .banner-text {
+      white-space: nowrap;
+      animation: slide-left 12s linear infinite;
+      font-size: 30px;
+      background-color: rgba(255,255,255,0.6);
+      padding: 10px 20px;
+      border-radius: 10px;
+      color: #6c57e2;
+      font-weight: bold;
+    }
+    @keyframes slide-left {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    section {
+      padding: 30px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .food-item {
+      background: rgb(186, 44, 44);
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      color: white;
+      transition: transform 0.3s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .food-item:hover {
+      background: rgb(179, 179, 188);
+      transform: scale(1.05);
+      color: black;
+    }
+    .food-item img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .food-item button {
+      margin-top: 10px;
+      padding: 10px 15px;
+      background: gold;
+      color: black;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .food-item button:hover {
+      background: darkorange;
+    }
+    .about {
+      background: #fff3e0;
+      border-radius: 12px;
+      padding: 25px;
+      max-width: 800px;
+      margin: auto;
+      line-height: 1.6;
+      font-size: 20px;
+    }
+    .contact-form {
+      max-width: 600px;
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    .contact-form label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    .contact-form button {
+      background: #4a1ea9;
+      color: white;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .contact-form button:hover {
+      background: #331c7c;
+    }
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+      }
+      .banner-text {
+        font-size: 24px;
+      }
+    }
+    @media (max-width: 480px) {
+      body {
+        font-size: 16px;
+      }
+      .banner {
+        height: 150px;
+      }
+      .banner-text {
+        font-size: 20px;
+      }
+    }
+    .lang-switch {
+  position: absolute;
+  top: 20px;
+  right: 120px; /* Adjust according to logo position */
+}
+
+.lang-switch button {
+  margin-left: 5px;
+  padding: 5px 10px;
+  font-size: 14px;
+  background: white;
+  color: #4a1ea9;
+  border: 1px solid #4a1ea9;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.lang-switch button:hover {
+  background: #4a1ea9;
+  color: white;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- भाषा चयन -->
+ 
+
+  <!-- नेपाली खण्ड -->
+  <div id="lang-ne">
+   <header>
+  <img src="image.jpg" alt="होटल लोगो">
+  <div class="lang-switch">
+    <button onclick="switchLanguage('ne')">NE</button>
+    <button onclick="switchLanguage('en')">EN</button>
+  </div>
+  <h1>OUR HOTEL</h1>
+  <p>स्वाद जुन तपाईं कहिल्यै भुल्नुहुन्न!</p>
+</header>
+
+    <nav>
+      <a href="#">गृहपृष्ठ</a>
+      <a href="#">मेनु</a>
+      <a href="#about">हाम्रो बारेमा</a>
+      <div class="dropdown">
+        <a class="dropbtn">थप मेनु</a>
+        <div class="dropdown-content">
+          <a href="#">फोटो</a>
+          <a href="#">मद्दत</a>
+          <a href="#">सूचना</a>
+        </div>
+      </div>
+      <a href="#contact">सम्पर्क</a>
+    </nav>
+
+    <div class="banner">
+      <div class="banner-text">हाम्रो होटलमा यहाँहरूलाई हार्दिक स्वागत छ।</div>
+    </div>
+
+    <section>
+      <h2>हाम्रो मेनु</h2>
+      <div class="menu-grid">
+        <div class="food-item">
+          <img src="pizza.jpg" alt="पिज्जा">
+          <h3>पिज्जा</h3>
+          <p>चिज भरिएको स्वादिलो</p>
+          <button>Order Now</button>
+        </div>
+        <div class="food-item">
+          <img src="burger.jpg" alt="बर्गर">
+          <h3>बर्गर</h3>
+          <p>रसिलो र कुरकुरो</p>
+          <button>Order Now</button>
+        </div>
+        <div class="food-item">
+          <img src="friedrice.jpg" alt="फ्राइड राइस">
+          <h3>फ्राइड राइस</h3>
+          <p>तरकारीसहित मसालेदार</p>
+          <button>Order Now</button>
+        </div>
+        <div class="food-item">
+          <img src="momo.jpg" alt="मोमो">
+          <h3>मोमो</h3>
+          <p>नेपाली स्वादिलो स्टिम्ड डम्प्लिङ</p>
+          <button>Order Now</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>हाम्रो बारेमा</h2>
+      <div class="about">
+        <p>हामी २०७५ सालदेखि सेवा गर्दै आएका अनुभवी र स्वादमा अब्बल होटल हौं। हाम्रो लक्ष्य ग्राहकको सन्तुष्टि र स्वादिलो खाना हो। नेपाली, चाइनिज, फास्टफूड लगायतका धेरै परिकारहरू हामीकहाँ उपलब्ध छन्।</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>सम्पर्क गर्नुहोस्</h2>
+      <form class="contact-form">
+        <label for="name">नाम:</label>
+        <input type="text" id="name" required>
+        <label for="email">इमेल:</label>
+        <input type="email" id="email" required>
+        <label for="message">सन्देश:</label>
+        <textarea id="message" rows="4" required></textarea>
+        <button type="submit">पठाउनुहोस्</button>
+      </form>
+    </section>
+
+    <footer>
+      &copy; २०२५ मिठो खानेकुरा होटल | सम्पर्क: info@deliciousbites.com
+    </footer>
+  </div>
+
+  <!-- भाष switching script -->
+  <script>
+    function switchLanguage(lang) {
+      document.getElementById('lang-ne').style.display = lang === 'ne' ? 'block' : 'none';
+      document.getElementById('lang-en')?.style.display = 'none'; // Hide English section if present
+    }
+  </script>
+
+</body>
+</html>
